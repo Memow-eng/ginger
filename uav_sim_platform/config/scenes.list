@@ -1,0 +1,28 @@
+# ginger 单机场景注册表 (scenes.list)
+# 每行: name | world | x | y | z | Y(yaw) | type | 描述 | 可选roslaunch参数
+#   type: sim  = PX4 SITL + sim_platform.launch
+#         gz   = 仅 Gazebo 场景 gazebo_only.launch (不需要 PX4)
+#         ego  = PX4 SITL + FAST-LIO + EGO-Planner + MAVROS 执行桥
+# 可选roslaunch参数支持 {UAV_SIM} 占位符, 例如 sdf:={UAV_SIM}/models/foo/model.sdf
+# 加新场景: 在这里加一行即可, `ginger <name>` / `ginger list` 自动识别。
+# 集群编队(ginger formation) 与 特技(ginger aerobatic) 是独立流程, 不在此表。
+gx35|gx35_empty_field.world|0|0|0.16|0|gz|GX35 3.5寸涵道纯视觉机空白场地|sdf:={UAV_SIM}/models/gx35_vision_cinewhoop/model.sdf model:=gx35_vision_cinewhoop publish_sensor_tf:=false
+urban|urban_vins_lio_world.world|0|0|0.1|0|sim|城市 VINS/LIO 感知导航场景
+ego_urban|urban_vins_lio_world.world|0|0|0.1|0|ego|FAST-LIO + EGO-Planner 城市避障
+urban_ego|urban_vins_lio_world.world|0|0|0.1|0|ego|FAST-LIO + EGO-Planner 城市避障 (ego_urban 别名)
+ego_white|white_obstacle_world.world|0|0|0.1|0|ego|FAST-LIO + EGO-Planner 白障碍避障
+white|white_obstacle_world.world|0|0|0.1|0|sim|纯白障碍实验场 (视觉算法)
+swarm|swarm_cylinder_arena.world|0|0|0.1|0|sim|柱阵穿越场 (单机规划演示)
+inspection|inspection_world.world|0|0|0.1|0|sim|城市楼宇巡检场景
+military_patrol|military_patrol_world.world|-18|-13|0.1|0.4|sim|军队风基地: 人员/犬只/小车/坦克/无人机巡检跟随
+military_scene|military_patrol_world.world|-18|-13|0.1|0.4|gz|军队风基地静态展示场景
+indoor_office|indoor_office.world|-9|0|0.1|0|sim|室内办公区: 房间+走廊+家具
+indoor_warehouse|indoor_warehouse.world|0|-11|0.1|1.5708|sim|室内仓库: 货架阵列窄通道
+xtdrone_dense|xtdrone_dense_indoor.world|-25|-16|0.1|0|sim|XTDrone风格高密度室内街区: 办公/仓储/门架/车辆/多机起降
+indoor_maze|indoor_maze.world|-9|-9|0.1|0|sim|室内迷宫: SLAM/规划基准
+outdoor_forest|outdoor_forest.world|0|-22|0.1|1.5708|sim|室外树林: 树干障碍避障穿越
+outdoor_farmland|outdoor_farmland.world|-18|-18|0.1|0|sim|室外农田: 作物垄行航测/植保
+outdoor_construction|outdoor_construction.world|-14|2|0.1|0|sim|室外工地: 塔吊/脚手架进度巡检
+aerobatic_scene|aerobatic_arena.world|0|-4|0.1|0|gz|特技场 (仅看场景; 飞特技用 ginger aerobatic)
+formation_scene|swarm_formation_field.world|0|-18|0.1|1.5708|gz|编队场 (仅看场景; 编队用 ginger formation)
+formation_grass_scene|swarm_grass_field.world|0|-18|0.1|1.5708|gz|室外草地集群编队场 (仅看场景; 编队用 ginger formation_grass)

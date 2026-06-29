@@ -1,0 +1,70 @@
+# Simulation sensor and planner topic presets.
+# Use this as a wiring reference when editing VINS-Fusion, FAST-LIO,
+# EgoPlanner or WGOPlanner configuration files.
+
+frames:
+  world: map
+  body: base_link
+  imu: imu_link
+  stereo_left: d435_infra1_optical_frame
+  stereo_right: d435_infra2_optical_frame
+  depth: d435_depth_optical_frame
+  color: d435_color_optical_frame
+  lidar: mid360_link
+
+extrinsics:
+  body_to_imu:
+    xyz_m: [0.0, 0.0, 0.0]
+    rpy_rad: [0.0, 0.0, 0.0]
+  body_to_d435:
+    xyz_m: [0.08, 0.0, 0.0]
+    rpy_rad: [0.0, 0.175, 0.0]
+  d435_stereo_baseline_m: 0.05
+  body_to_mid360:
+    xyz_m: [0.0, 0.0, -0.04]
+    rpy_rad: [0.0, 0.0, 0.0]
+
+d435:
+  infra_left_image: /d435/infra1/image_rect_raw
+  infra_left_info: /d435/infra1/camera_info
+  infra_right_image: /d435/infra2/image_rect_raw
+  infra_right_info: /d435/infra2/camera_info
+  color_image: /d435/color/image_raw
+  color_info: /d435/color/camera_info
+  depth_image: /d435/depth/image_raw
+  depth_info: /d435/depth/camera_info
+  depth_cloud: /d435/depth/points
+
+mid360:
+  pointcloud: /mid360/points
+  optional_livox_plugin_pointcloud: /livox/lidar
+  legacy_scan: /mid360/scan
+
+imu:
+  topic: /uav/imu/data
+  rate_hz: 200
+
+vins_fusion:
+  image0_topic: /d435/infra1/image_rect_raw
+  image1_topic: /d435/infra2/image_rect_raw
+  imu_topic: /uav/imu/data
+  camera0_frame: d435_infra1_optical_frame
+  camera1_frame: d435_infra2_optical_frame
+
+fast_lio:
+  imu_topic: /uav/imu/data
+  recommended_lidar_topic: /mid360/points
+  livox_plugin_lidar_topic: /livox/lidar
+  fallback_cloud_topic: /d435/depth/points
+  lidar_frame: mid360_link
+
+ego_planner:
+  odom_topic: /Odometry
+  local_cloud_topic: /cloud_registered
+  fallback_cloud_topic: /d435/depth/points
+
+wgo_planner:
+  odom_topic: /mavros/local_position/pose
+  local_cloud_topic: /mid360/points
+  livox_plugin_cloud_topic: /livox/lidar
+  fallback_cloud_topic: /d435/depth/points

@@ -1,0 +1,146 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="gx35_vision_cinewhoop">
+    <pose>0 0 0.12 0 0 0</pose>
+    <static>false</static>
+    <allow_auto_disable>false</allow_auto_disable>
+
+    <!--
+      GX35-style pure vision cinewhoop.
+      - visual mesh: ducts, carbon frame, top battery, straps, front camera
+      - sensors: front RGB camera + IMU
+      - intentionally no lidar/radar link or point-cloud plugin
+    -->
+    <link name="base_link">
+      <inertial>
+        <mass>0.72</mass>
+        <inertia>
+          <ixx>0.0065</ixx><iyy>0.0065</iyy><izz>0.0115</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+        </inertia>
+      </inertial>
+
+      <!-- Simplified collision keeps Gazebo stable; visual detail is in the DAE. -->
+      <collision name="body_collision">
+        <pose>0 0 0.055 0 0 0</pose>
+        <geometry>
+          <box><size>0.17 0.10 0.12</size></box>
+        </geometry>
+      </collision>
+      <collision name="front_left_duct_collision">
+        <pose>0.087 0.087 0.0 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.076</radius><length>0.026</length></cylinder>
+        </geometry>
+      </collision>
+      <collision name="front_right_duct_collision">
+        <pose>0.087 -0.087 0.0 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.076</radius><length>0.026</length></cylinder>
+        </geometry>
+      </collision>
+      <collision name="rear_left_duct_collision">
+        <pose>-0.087 0.087 0.0 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.076</radius><length>0.026</length></cylinder>
+        </geometry>
+      </collision>
+      <collision name="rear_right_duct_collision">
+        <pose>-0.087 -0.087 0.0 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.076</radius><length>0.026</length></cylinder>
+        </geometry>
+      </collision>
+
+      <visual name="gx35_visual_mesh">
+        <geometry>
+          <mesh>
+            <uri>model://gx35_vision_cinewhoop/meshes/gx35_vision_cinewhoop.dae</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+
+    <link name="front_camera_link">
+      <pose>0.145 0 0.041 0 0.08 0</pose>
+      <inertial>
+        <mass>0.015</mass>
+        <inertia>
+          <ixx>1e-6</ixx><iyy>1e-6</iyy><izz>1e-6</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <sensor name="front_camera" type="camera">
+        <always_on>true</always_on>
+        <update_rate>30</update_rate>
+        <visualize>false</visualize>
+        <camera>
+          <horizontal_fov>1.3962634</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>480</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.05</near>
+            <far>100.0</far>
+          </clip>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.002</stddev>
+          </noise>
+        </camera>
+        <plugin name="front_camera_plugin" filename="libgazebo_ros_camera.so">
+          <robotNamespace>/gx35</robotNamespace>
+          <cameraName>front_camera</cameraName>
+          <imageTopicName>image_raw</imageTopicName>
+          <cameraInfoTopicName>camera_info</cameraInfoTopicName>
+          <frameName>gx35_front_camera_optical_frame</frameName>
+        </plugin>
+      </sensor>
+    </link>
+    <joint name="front_camera_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>front_camera_link</child>
+    </joint>
+
+    <link name="imu_link">
+      <pose>0 0 0.038 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-7</ixx><iyy>1e-7</iyy><izz>1e-7</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <sensor name="imu_sensor" type="imu">
+        <always_on>true</always_on>
+        <update_rate>200</update_rate>
+        <imu>
+          <angular_velocity>
+            <x><noise type="gaussian"><mean>0</mean><stddev>0.0004</stddev></noise></x>
+            <y><noise type="gaussian"><mean>0</mean><stddev>0.0004</stddev></noise></y>
+            <z><noise type="gaussian"><mean>0</mean><stddev>0.0004</stddev></noise></z>
+          </angular_velocity>
+          <linear_acceleration>
+            <x><noise type="gaussian"><mean>0</mean><stddev>0.025</stddev></noise></x>
+            <y><noise type="gaussian"><mean>0</mean><stddev>0.025</stddev></noise></y>
+            <z><noise type="gaussian"><mean>0</mean><stddev>0.025</stddev></noise></z>
+          </linear_acceleration>
+        </imu>
+        <plugin name="imu_plugin" filename="libgazebo_ros_imu_sensor.so">
+          <robotNamespace>/gx35</robotNamespace>
+          <topicName>imu/data</topicName>
+          <frameName>imu_link</frameName>
+          <updateRateHZ>200.0</updateRateHZ>
+        </plugin>
+      </sensor>
+    </link>
+    <joint name="imu_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>imu_link</child>
+    </joint>
+  </model>
+</sdf>

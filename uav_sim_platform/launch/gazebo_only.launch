@@ -1,0 +1,42 @@
+<!--
+  Gazebo-Only Launch: Just the simulation environment without PX4 SITL
+  Use this for scene testing, sensor verification, or when PX4 is not installed.
+  
+  Usage:
+    roslaunch uav_sim_platform gazebo_only.launch
+-->
+<launch>
+
+  <arg name="world" default="$(find uav_sim_platform)/worlds/urban_vins_lio_world.world"/>
+  <arg name="gui"   default="true"/>
+  <arg name="sdf"   default="$(find uav_sim_platform)/models/iris_stereo_lidar/model.sdf"/>
+  <arg name="model" default="iris_stereo_lidar"/>
+  <arg name="x"     default="0.0"/>
+  <arg name="y"     default="0.0"/>
+  <arg name="z"     default="0.5"/>
+  <arg name="R"     default="0"/>
+  <arg name="P"     default="0"/>
+  <arg name="Y"     default="0"/>
+  <arg name="publish_sensor_tf" default="true"/>
+
+  <env name="GAZEBO_MODEL_PATH" value="$(find uav_sim_platform)/models:$(optenv GAZEBO_MODEL_PATH)"/>
+
+  <!-- Gazebo -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name"   value="$(arg world)"/>
+    <arg name="gui"          value="$(arg gui)"/>
+    <arg name="paused"       value="false"/>
+    <arg name="use_sim_time" value="true"/>
+  </include>
+
+  <!-- Spawn model -->
+  <node name="spawn_model" pkg="gazebo_ros" type="spawn_model" output="screen"
+        args="-sdf -file $(arg sdf)
+              -model $(arg model)
+              -x $(arg x) -y $(arg y) -z $(arg z)
+              -R $(arg R) -P $(arg P) -Y $(arg Y)">
+  </node>
+
+  <include if="$(arg publish_sensor_tf)" file="$(find uav_sim_platform)/launch/static_sensor_tf.launch"/>
+
+</launch>

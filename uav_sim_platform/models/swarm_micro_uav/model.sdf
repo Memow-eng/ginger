@@ -1,0 +1,91 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="swarm_micro_uav">
+    <static>false</static>
+    <allow_auto_disable>false</allow_auto_disable>
+    <link name="base_link">
+      <inertial>
+        <mass>0.25</mass>
+        <inertia>
+          <ixx>0.002</ixx><iyy>0.002</iyy><izz>0.003</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="body_collision">
+        <geometry>
+          <sphere><radius>0.16</radius></sphere>
+        </geometry>
+      </collision>
+      <visual name="body">
+        <geometry>
+          <sphere><radius>0.16</radius></sphere>
+        </geometry>
+        <material>
+          <ambient>0.10 0.16 0.26 1</ambient>
+          <diffuse>0.16 0.34 0.70 1</diffuse>
+          <specular>0.35 0.35 0.40 1</specular>
+        </material>
+      </visual>
+      <visual name="arm_diag_a">
+        <pose>0 0 0 0 0 0.785398</pose>
+        <geometry>
+          <box><size>0.78 0.045 0.045</size></box>
+        </geometry>
+        <material>
+          <ambient>0.05 0.06 0.08 1</ambient>
+          <diffuse>0.08 0.10 0.13 1</diffuse>
+        </material>
+      </visual>
+      <visual name="arm_diag_b">
+        <pose>0 0 0 0 0 -0.785398</pose>
+        <geometry>
+          <box><size>0.78 0.045 0.045</size></box>
+        </geometry>
+        <material>
+          <ambient>0.05 0.06 0.08 1</ambient>
+          <diffuse>0.08 0.10 0.13 1</diffuse>
+        </material>
+      </visual>
+      <visual name="rotor_front_left">
+        <pose>0.28 0.28 0.04 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.13</radius><length>0.025</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.82 0.88 0.92 1</ambient>
+          <diffuse>0.88 0.94 0.98 1</diffuse>
+        </material>
+      </visual>
+      <visual name="rotor_front_right">
+        <pose>0.28 -0.28 0.04 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.13</radius><length>0.025</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.82 0.88 0.92 1</ambient>
+          <diffuse>0.88 0.94 0.98 1</diffuse>
+        </material>
+      </visual>
+      <visual name="rotor_back_left">
+        <pose>-0.28 0.28 0.04 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.13</radius><length>0.025</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.82 0.88 0.92 1</ambient>
+          <diffuse>0.88 0.94 0.98 1</diffuse>
+        </material>
+      </visual>
+      <visual name="rotor_back_right">
+        <pose>-0.28 -0.28 0.04 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.13</radius><length>0.025</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.82 0.88 0.92 1</ambient>
+          <diffuse>0.88 0.94 0.98 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

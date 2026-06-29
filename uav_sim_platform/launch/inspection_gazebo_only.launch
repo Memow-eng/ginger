@@ -1,0 +1,25 @@
+<!--
+  Gazebo-only inspection scene.
+
+  Usage:
+    roslaunch uav_sim_platform inspection_gazebo_only.launch
+-->
+<launch>
+  <arg name="gui" default="true"/>
+  <arg name="world" default="$(find uav_sim_platform)/worlds/inspection_patrol_world.world"/>
+  <arg name="sdf" default="$(find uav_sim_platform)/models/iris_stereo_lidar/model.sdf"/>
+
+  <env name="GAZEBO_MODEL_PATH" value="$(find uav_sim_platform)/models:$(optenv GAZEBO_MODEL_PATH)"/>
+
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(arg world)"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="paused" value="false"/>
+    <arg name="use_sim_time" value="true"/>
+  </include>
+
+  <node name="spawn_inspection_uav" pkg="gazebo_ros" type="spawn_model" output="screen"
+        args="-sdf -file $(arg sdf)
+              -model iris_stereo_lidar
+              -x -11.0 -y -8.0 -z 0.5 -Y 0.0"/>
+</launch>

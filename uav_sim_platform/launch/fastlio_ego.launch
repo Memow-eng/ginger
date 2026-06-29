@@ -1,0 +1,54 @@
+<launch>
+  <!-- Gazebo + PX4 + FAST-LIO + EGO-Planner + MAVROS execution bridge. -->
+  <arg name="world" default="$(find uav_sim_platform)/worlds/urban_vins_lio_world.world"/>
+  <arg name="gui" default="true"/>
+  <arg name="rviz" default="true"/>
+  <arg name="hover_alt" default="2.5"/>
+  <arg name="max_vel" default="2.0"/>
+  <arg name="max_acc" default="3.0"/>
+  <arg name="auto_goal" default="true"/>
+  <arg name="goal_x" default="10.0"/>
+  <arg name="goal_y" default="0.0"/>
+  <arg name="goal_z" default="$(arg hover_alt)"/>
+  <arg name="goal_delay" default="1.0"/>
+  <arg name="odom_topic" default="/Odometry"/>
+  <arg name="cloud_topic" default="/cloud_registered"/>
+  <arg name="fastlio_config" default="$(find uav_sim_platform)/config/fastlio_mid360_sim.yaml"/>
+  <arg name="x" default="0.0"/>
+  <arg name="y" default="0.0"/>
+  <arg name="z" default="0.1"/>
+  <arg name="Y" default="0.0"/>
+
+  <include file="$(find uav_sim_platform)/launch/sim_platform.launch">
+    <arg name="world" value="$(arg world)"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="rviz" value="false"/>
+    <arg name="x" value="$(arg x)"/>
+    <arg name="y" value="$(arg y)"/>
+    <arg name="z" value="$(arg z)"/>
+    <arg name="Y" value="$(arg Y)"/>
+  </include>
+
+  <include file="$(find uav_sim_platform)/launch/fastlio.launch">
+    <arg name="config" value="$(arg fastlio_config)"/>
+    <arg name="rviz" value="false"/>
+  </include>
+
+  <include file="$(find uav_sim_platform)/launch/ego_planner_sim.launch">
+    <arg name="odom_topic" value="$(arg odom_topic)"/>
+    <arg name="cloud_topic" value="$(arg cloud_topic)"/>
+    <arg name="max_vel" value="$(arg max_vel)"/>
+    <arg name="max_acc" value="$(arg max_acc)"/>
+    <arg name="rviz" value="false"/>
+  </include>
+
+  <node pkg="uav_sim_platform" type="ego_bridge.py" name="ego_bridge"
+        output="screen"
+        args="--hover_alt $(arg hover_alt) --max_vel $(arg max_vel)
+              --auto_goal $(arg auto_goal)
+              --goal_x $(arg goal_x) --goal_y $(arg goal_y) --goal_z $(arg goal_z)
+              --goal_delay $(arg goal_delay)"/>
+
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="rviz_fastlio_ego"
+        args="-d $(find uav_sim_platform)/rviz/fastlio_ego.rviz"/>
+</launch>

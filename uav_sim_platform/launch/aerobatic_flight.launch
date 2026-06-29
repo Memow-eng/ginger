@@ -1,0 +1,47 @@
+<!--
+  aerobatic_flight.launch : run an aerobatic trajectory in PX4 SITL + Gazebo.
+
+  One-time setup (see docs/AEROBATIC_MIGRATION.md for full commands):
+    1) raise thrust-to-weight with scripts/aerobatic/tune_thrust_to_weight.py
+    2) relax PX4 limits by appending config/aerobatic_params.txt to px4-rc.params
+    3) generate a trajectory CSV with scripts/aerobatic/flip_traj.py
+       (or export one from the Aerobatic-Planner in the same column format)
+
+  Launch:
+    roslaunch uav_sim_platform aerobatic_flight.launch csv:=/tmp/loop.csv t2w:=4.0
+    roslaunch uav_sim_platform aerobatic_flight.launch csv:= topic:=/position_cmd t2w:=4.0
+-->
+<launch>
+  <arg name="world" default="$(find uav_sim_platform)/worlds/aerobatic_arena.world"/>
+  <arg name="sdf"   default="$(find uav_sim_platform)/models/iris_aerobatic/model.sdf"/>
+  <arg name="gui"   default="true"/>
+  <arg name="rviz"  default="false"/>
+  <arg name="csv"   default=""/>
+  <arg name="topic" default=""/>
+  <arg name="t2w"   default="4.0"/>
+  <arg name="rate"  default="100.0"/>
+  <arg name="start_alt" default="3.0"/>
+
+  <!-- PX4 SITL + Gazebo + high-T2W iris + mavros -->
+  <include file="$(find uav_sim_platform)/launch/sim_platform.launch">
+    <arg name="world" value="$(arg world)"/>
+    <arg name="sdf"   value="$(arg sdf)"/>
+    <arg name="model" value="iris_aerobatic"/>
+    <arg name="gui"   value="$(arg gui)"/>
+    <arg name="rviz"  value="$(arg rviz)"/>
+    <arg name="x" value="0.0"/>
+    <arg name="y" value="-4.0"/>
+    <arg name="z" value="0.1"/>
+    <arg name="publish_sensor_tf" value="false"/>
+  </include>
+
+  <!-- trajectory to attitude/body-rate+thrust bridge -->
+  <node pkg="uav_sim_platform" type="aerobatic_bridge.py" name="aerobatic_bridge"
+        output="screen">
+    <param name="csv" value="$(arg csv)"/>
+    <param name="topic" value="$(arg topic)"/>
+    <param name="t2w" value="$(arg t2w)"/>
+    <param name="rate" value="$(arg rate)"/>
+    <param name="start_alt" value="$(arg start_alt)"/>
+  </node>
+</launch>

@@ -1,0 +1,553 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="urban_vins_lio_world">
+
+    <physics type="ode">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+      <ode>
+        <solver>
+          <type>quick</type>
+          <iters>60</iters>
+          <sor>1.2</sor>
+        </solver>
+        <constraints>
+          <cfm>0.0</cfm>
+          <erp>0.2</erp>
+        </constraints>
+      </ode>
+    </physics>
+
+    <scene>
+      <ambient>0.55 0.57 0.60 1</ambient>
+      <background>0.72 0.82 0.93 1</background>
+      <shadows>true</shadows>
+      <sky>
+        <clouds>
+          <speed>0.15</speed>
+          <humidity>0.35</humidity>
+        </clouds>
+      </sky>
+    </scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 50 0 0 0</pose>
+      <diffuse>0.95 0.90 0.78 1</diffuse>
+      <specular>0.22 0.22 0.20 1</specular>
+      <direction>-0.35 0.25 -0.90</direction>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.0</linear>
+        <quadratic>0.0</quadratic>
+      </attenuation>
+    </light>
+
+    <light type="directional" name="cool_fill">
+      <cast_shadows>false</cast_shadows>
+      <pose>-30 -20 40 0 0 0</pose>
+      <diffuse>0.32 0.38 0.48 1</diffuse>
+      <specular>0.05 0.06 0.08 1</specular>
+      <direction>0.4 0.3 -0.8</direction>
+    </light>
+
+    <model name="terrain_and_roads">
+      <static>true</static>
+      <link name="link">
+        <collision name="ground_collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>90 90</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>80</mu>
+                <mu2>50</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="ground_visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>90 90</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.33 0.37 0.33 1</ambient>
+            <diffuse>0.36 0.40 0.36 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+
+        <collision name="east_west_road_collision">
+          <pose>0 0 0.01 0 0 0</pose>
+          <geometry><box><size>72 6 0.02</size></box></geometry>
+        </collision>
+        <visual name="east_west_road">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry><box><size>72 6 0.02</size></box></geometry>
+          <material>
+            <ambient>0.055 0.058 0.062 1</ambient>
+            <diffuse>0.075 0.078 0.085 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+          </material>
+        </visual>
+
+        <collision name="north_south_road_collision">
+          <pose>0 0 0.011 0 0 0</pose>
+          <geometry><box><size>6 72 0.02</size></box></geometry>
+        </collision>
+        <visual name="north_south_road">
+          <pose>0 0 0.014 0 0 0</pose>
+          <geometry><box><size>6 72 0.02</size></box></geometry>
+          <material>
+            <ambient>0.055 0.058 0.062 1</ambient>
+            <diffuse>0.075 0.078 0.085 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+          </material>
+        </visual>
+
+        <visual name="ew_centerline_1">
+          <pose>-22 0 0.03 0 0 0</pose>
+          <geometry><box><size>7 0.16 0.012</size></box></geometry>
+          <material><ambient>0.95 0.80 0.18 1</ambient><diffuse>0.95 0.80 0.18 1</diffuse></material>
+        </visual>
+        <visual name="ew_centerline_2">
+          <pose>-9 0 0.03 0 0 0</pose>
+          <geometry><box><size>7 0.16 0.012</size></box></geometry>
+          <material><ambient>0.95 0.80 0.18 1</ambient><diffuse>0.95 0.80 0.18 1</diffuse></material>
+        </visual>
+        <visual name="ew_centerline_3">
+          <pose>9 0 0.03 0 0 0</pose>
+          <geometry><box><size>7 0.16 0.012</size></box></geometry>
+          <material><ambient>0.95 0.80 0.18 1</ambient><diffuse>0.95 0.80 0.18 1</diffuse></material>
+        </visual>
+        <visual name="ew_centerline_4">
+          <pose>22 0 0.03 0 0 0</pose>
+          <geometry><box><size>7 0.16 0.012</size></box></geometry>
+          <material><ambient>0.95 0.80 0.18 1</ambient><diffuse>0.95 0.80 0.18 1</diffuse></material>
+        </visual>
+
+        <visual name="ns_centerline_1">
+          <pose>0 -22 0.03 0 0 0</pose>
+          <geometry><box><size>0.16 7 0.012</size></box></geometry>
+          <material><ambient>0.95 0.80 0.18 1</ambient><diffuse>0.95 0.80 0.18 1</diffuse></material>
+        </visual>
+        <visual name="ns_centerline_2">
+          <pose>0 -9 0.03 0 0 0</pose>
+          <geometry><box><size>0.16 7 0.012</size></box></geometry>
+          <material><ambient>0.95 0.80 0.18 1</ambient><diffuse>0.95 0.80 0.18 1</diffuse></material>
+        </visual>
+        <visual name="ns_centerline_3">
+          <pose>0 9 0.03 0 0 0</pose>
+          <geometry><box><size>0.16 7 0.012</size></box></geometry>
+          <material><ambient>0.95 0.80 0.18 1</ambient><diffuse>0.95 0.80 0.18 1</diffuse></material>
+        </visual>
+        <visual name="ns_centerline_4">
+          <pose>0 22 0.03 0 0 0</pose>
+          <geometry><box><size>0.16 7 0.012</size></box></geometry>
+          <material><ambient>0.95 0.80 0.18 1</ambient><diffuse>0.95 0.80 0.18 1</diffuse></material>
+        </visual>
+
+        <visual name="takeoff_pad">
+          <pose>0 0 0.05 0 0 0</pose>
+          <geometry><cylinder><radius>1.25</radius><length>0.04</length></cylinder></geometry>
+          <material>
+            <ambient>0.18 0.22 0.25 1</ambient>
+            <diffuse>0.20 0.26 0.30 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="takeoff_h_mark">
+          <pose>0 0 0.08 0 0 0</pose>
+          <geometry><box><size>1.15 0.22 0.02</size></box></geometry>
+          <material><ambient>0.95 0.95 0.90 1</ambient><diffuse>0.95 0.95 0.90 1</diffuse></material>
+        </visual>
+        <visual name="takeoff_h_mark_cross">
+          <pose>0 0 0.081 0 0 0</pose>
+          <geometry><box><size>0.22 1.15 0.02</size></box></geometry>
+          <material><ambient>0.95 0.95 0.90 1</ambient><diffuse>0.95 0.95 0.90 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="north_office_tower">
+      <static>true</static>
+      <pose>8 12 8 0 0 0.03</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>7 5 16</size></box></geometry></collision>
+        <visual name="facade">
+          <geometry><box><size>7 5 16</size></box></geometry>
+          <material><ambient>0.31 0.34 0.38 1</ambient><diffuse>0.38 0.41 0.45 1</diffuse><specular>0.12 0.12 0.13 1</specular></material>
+        </visual>
+        <visual name="roof">
+          <pose>0 0 8.08 0 0 0</pose>
+          <geometry><box><size>7.4 5.4 0.18</size></box></geometry>
+          <material><ambient>0.12 0.13 0.14 1</ambient><diffuse>0.15 0.16 0.18 1</diffuse></material>
+        </visual>
+        <visual name="windows_row_a"><pose>-2.2 -2.53 -5.2 0 0 0</pose><geometry><box><size>0.9 0.04 0.55</size></box></geometry><material><ambient>0.09 0.18 0.28 1</ambient><diffuse>0.14 0.32 0.48 1</diffuse><specular>0.7 0.7 0.75 1</specular></material></visual>
+        <visual name="windows_row_b"><pose>-0.75 -2.53 -5.2 0 0 0</pose><geometry><box><size>0.9 0.04 0.55</size></box></geometry><material><ambient>0.09 0.18 0.28 1</ambient><diffuse>0.14 0.32 0.48 1</diffuse><specular>0.7 0.7 0.75 1</specular></material></visual>
+        <visual name="windows_row_c"><pose>0.75 -2.53 -5.2 0 0 0</pose><geometry><box><size>0.9 0.04 0.55</size></box></geometry><material><ambient>0.09 0.18 0.28 1</ambient><diffuse>0.14 0.32 0.48 1</diffuse><specular>0.7 0.7 0.75 1</specular></material></visual>
+        <visual name="windows_row_d"><pose>2.2 -2.53 -5.2 0 0 0</pose><geometry><box><size>0.9 0.04 0.55</size></box></geometry><material><ambient>0.09 0.18 0.28 1</ambient><diffuse>0.14 0.32 0.48 1</diffuse><specular>0.7 0.7 0.75 1</specular></material></visual>
+        <visual name="windows_mid_strip_1"><pose>0 -2.54 -2.4 0 0 0</pose><geometry><box><size>5.8 0.04 0.55</size></box></geometry><material><ambient>0.08 0.16 0.26 1</ambient><diffuse>0.13 0.30 0.46 1</diffuse><specular>0.7 0.7 0.75 1</specular></material></visual>
+        <visual name="windows_mid_strip_2"><pose>0 -2.54 0.0 0 0 0</pose><geometry><box><size>5.8 0.04 0.55</size></box></geometry><material><ambient>0.08 0.16 0.26 1</ambient><diffuse>0.13 0.30 0.46 1</diffuse><specular>0.7 0.7 0.75 1</specular></material></visual>
+        <visual name="windows_mid_strip_3"><pose>0 -2.54 2.4 0 0 0</pose><geometry><box><size>5.8 0.04 0.55</size></box></geometry><material><ambient>0.08 0.16 0.26 1</ambient><diffuse>0.13 0.30 0.46 1</diffuse><specular>0.7 0.7 0.75 1</specular></material></visual>
+        <visual name="windows_top_strip"><pose>0 -2.54 5.6 0 0 0</pose><geometry><box><size>5.8 0.04 0.55</size></box></geometry><material><ambient>0.08 0.16 0.26 1</ambient><diffuse>0.13 0.30 0.46 1</diffuse><specular>0.7 0.7 0.75 1</specular></material></visual>
+      </link>
+    </model>
+
+    <model name="east_apartment_block">
+      <static>true</static>
+      <pose>14 -4 5 0 0 -0.04</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>5 12 10</size></box></geometry></collision>
+        <visual name="body"><geometry><box><size>5 12 10</size></box></geometry><material><ambient>0.47 0.42 0.35 1</ambient><diffuse>0.58 0.52 0.43 1</diffuse><specular>0.08 0.07 0.06 1</specular></material></visual>
+        <visual name="balcony_1"><pose>-2.65 -3.8 -1.6 0 0 0</pose><geometry><box><size>0.35 2.2 0.22</size></box></geometry><material><ambient>0.16 0.17 0.18 1</ambient><diffuse>0.20 0.21 0.22 1</diffuse></material></visual>
+        <visual name="balcony_2"><pose>-2.65 0.0 -1.6 0 0 0</pose><geometry><box><size>0.35 2.2 0.22</size></box></geometry><material><ambient>0.16 0.17 0.18 1</ambient><diffuse>0.20 0.21 0.22 1</diffuse></material></visual>
+        <visual name="balcony_3"><pose>-2.65 3.8 -1.6 0 0 0</pose><geometry><box><size>0.35 2.2 0.22</size></box></geometry><material><ambient>0.16 0.17 0.18 1</ambient><diffuse>0.20 0.21 0.22 1</diffuse></material></visual>
+        <visual name="balcony_4"><pose>-2.65 -3.8 1.5 0 0 0</pose><geometry><box><size>0.35 2.2 0.22</size></box></geometry><material><ambient>0.16 0.17 0.18 1</ambient><diffuse>0.20 0.21 0.22 1</diffuse></material></visual>
+        <visual name="balcony_5"><pose>-2.65 0.0 1.5 0 0 0</pose><geometry><box><size>0.35 2.2 0.22</size></box></geometry><material><ambient>0.16 0.17 0.18 1</ambient><diffuse>0.20 0.21 0.22 1</diffuse></material></visual>
+        <visual name="balcony_6"><pose>-2.65 3.8 1.5 0 0 0</pose><geometry><box><size>0.35 2.2 0.22</size></box></geometry><material><ambient>0.16 0.17 0.18 1</ambient><diffuse>0.20 0.21 0.22 1</diffuse></material></visual>
+        <visual name="window_strip_low"><pose>-2.54 0 -3.3 0 0 0</pose><geometry><box><size>0.04 10.2 0.5</size></box></geometry><material><ambient>0.12 0.20 0.28 1</ambient><diffuse>0.20 0.34 0.46 1</diffuse><specular>0.55 0.55 0.58 1</specular></material></visual>
+        <visual name="window_strip_mid"><pose>-2.54 0 0.0 0 0 0</pose><geometry><box><size>0.04 10.2 0.5</size></box></geometry><material><ambient>0.12 0.20 0.28 1</ambient><diffuse>0.20 0.34 0.46 1</diffuse><specular>0.55 0.55 0.58 1</specular></material></visual>
+        <visual name="window_strip_high"><pose>-2.54 0 3.3 0 0 0</pose><geometry><box><size>0.04 10.2 0.5</size></box></geometry><material><ambient>0.12 0.20 0.28 1</ambient><diffuse>0.20 0.34 0.46 1</diffuse><specular>0.55 0.55 0.58 1</specular></material></visual>
+      </link>
+    </model>
+
+    <model name="west_residential_block">
+      <static>true</static>
+      <pose>-13 5 4 0 0 0.08</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>6 11 8</size></box></geometry></collision>
+        <visual name="body"><geometry><box><size>6 11 8</size></box></geometry><material><ambient>0.40 0.36 0.34 1</ambient><diffuse>0.50 0.45 0.42 1</diffuse><specular>0.06 0.05 0.05 1</specular></material></visual>
+        <visual name="front_windows_1"><pose>3.04 -3.4 -2.4 0 0 0</pose><geometry><box><size>0.04 1.0 0.55</size></box></geometry><material><ambient>0.10 0.17 0.22 1</ambient><diffuse>0.18 0.29 0.38 1</diffuse><specular>0.5 0.5 0.5 1</specular></material></visual>
+        <visual name="front_windows_2"><pose>3.04 0 -2.4 0 0 0</pose><geometry><box><size>0.04 1.0 0.55</size></box></geometry><material><ambient>0.10 0.17 0.22 1</ambient><diffuse>0.18 0.29 0.38 1</diffuse><specular>0.5 0.5 0.5 1</specular></material></visual>
+        <visual name="front_windows_3"><pose>3.04 3.4 -2.4 0 0 0</pose><geometry><box><size>0.04 1.0 0.55</size></box></geometry><material><ambient>0.10 0.17 0.22 1</ambient><diffuse>0.18 0.29 0.38 1</diffuse><specular>0.5 0.5 0.5 1</specular></material></visual>
+        <visual name="front_windows_4"><pose>3.04 -3.4 0.0 0 0 0</pose><geometry><box><size>0.04 1.0 0.55</size></box></geometry><material><ambient>0.10 0.17 0.22 1</ambient><diffuse>0.18 0.29 0.38 1</diffuse><specular>0.5 0.5 0.5 1</specular></material></visual>
+        <visual name="front_windows_5"><pose>3.04 0 0.0 0 0 0</pose><geometry><box><size>0.04 1.0 0.55</size></box></geometry><material><ambient>0.10 0.17 0.22 1</ambient><diffuse>0.18 0.29 0.38 1</diffuse><specular>0.5 0.5 0.5 1</specular></material></visual>
+        <visual name="front_windows_6"><pose>3.04 3.4 0.0 0 0 0</pose><geometry><box><size>0.04 1.0 0.55</size></box></geometry><material><ambient>0.10 0.17 0.22 1</ambient><diffuse>0.18 0.29 0.38 1</diffuse><specular>0.5 0.5 0.5 1</specular></material></visual>
+        <visual name="front_windows_7"><pose>3.04 -3.4 2.4 0 0 0</pose><geometry><box><size>0.04 1.0 0.55</size></box></geometry><material><ambient>0.10 0.17 0.22 1</ambient><diffuse>0.18 0.29 0.38 1</diffuse><specular>0.5 0.5 0.5 1</specular></material></visual>
+        <visual name="front_windows_8"><pose>3.04 0 2.4 0 0 0</pose><geometry><box><size>0.04 1.0 0.55</size></box></geometry><material><ambient>0.10 0.17 0.22 1</ambient><diffuse>0.18 0.29 0.38 1</diffuse><specular>0.5 0.5 0.5 1</specular></material></visual>
+        <visual name="front_windows_9"><pose>3.04 3.4 2.4 0 0 0</pose><geometry><box><size>0.04 1.0 0.55</size></box></geometry><material><ambient>0.10 0.17 0.22 1</ambient><diffuse>0.18 0.29 0.38 1</diffuse><specular>0.5 0.5 0.5 1</specular></material></visual>
+      </link>
+    </model>
+
+    <model name="south_retail_block">
+      <static>true</static>
+      <pose>-4 -13 2 0 0 -0.02</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>13 4 4</size></box></geometry></collision>
+        <visual name="body"><geometry><box><size>13 4 4</size></box></geometry><material><ambient>0.55 0.50 0.44 1</ambient><diffuse>0.67 0.61 0.52 1</diffuse><specular>0.05 0.04 0.04 1</specular></material></visual>
+        <visual name="storefront_glass"><pose>0 2.04 -0.6 0 0 0</pose><geometry><box><size>10.8 0.05 1.3</size></box></geometry><material><ambient>0.06 0.14 0.20 1</ambient><diffuse>0.12 0.28 0.38 1</diffuse><specular>0.65 0.65 0.70 1</specular></material></visual>
+        <visual name="awning"><pose>0 2.35 0.55 0 0 0</pose><geometry><box><size>11.5 0.65 0.22</size></box></geometry><material><ambient>0.62 0.10 0.10 1</ambient><diffuse>0.78 0.14 0.12 1</diffuse><specular>0.04 0.02 0.02 1</specular></material></visual>
+        <visual name="roof_units"><pose>-4.2 0 2.35 0 0 0</pose><geometry><box><size>1.2 1.1 0.55</size></box></geometry><material><ambient>0.12 0.13 0.14 1</ambient><diffuse>0.18 0.19 0.20 1</diffuse></material></visual>
+        <visual name="roof_units_2"><pose>3.6 -0.6 2.3 0 0 0.2</pose><geometry><box><size>1.4 1.0 0.45</size></box></geometry><material><ambient>0.12 0.13 0.14 1</ambient><diffuse>0.18 0.19 0.20 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="glass_tower_west">
+      <static>true</static>
+      <pose>-18 15 8 0 0 -0.18</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>6 6 16</size></box></geometry></collision>
+        <visual name="core"><geometry><box><size>6 6 16</size></box></geometry><material><ambient>0.13 0.18 0.23 1</ambient><diffuse>0.18 0.28 0.36 1</diffuse><specular>0.75 0.75 0.80 1</specular></material></visual>
+        <visual name="vertical_mullion_a"><pose>-1.8 -3.05 0 0 0 0</pose><geometry><box><size>0.08 0.08 15.8</size></box></geometry><material><ambient>0.05 0.05 0.06 1</ambient><diffuse>0.07 0.07 0.08 1</diffuse></material></visual>
+        <visual name="vertical_mullion_b"><pose>0 -3.05 0 0 0 0</pose><geometry><box><size>0.08 0.08 15.8</size></box></geometry><material><ambient>0.05 0.05 0.06 1</ambient><diffuse>0.07 0.07 0.08 1</diffuse></material></visual>
+        <visual name="vertical_mullion_c"><pose>1.8 -3.05 0 0 0 0</pose><geometry><box><size>0.08 0.08 15.8</size></box></geometry><material><ambient>0.05 0.05 0.06 1</ambient><diffuse>0.07 0.07 0.08 1</diffuse></material></visual>
+        <visual name="horizontal_band_1"><pose>0 -3.06 -4.8 0 0 0</pose><geometry><box><size>6.1 0.08 0.10</size></box></geometry><material><ambient>0.05 0.05 0.06 1</ambient><diffuse>0.07 0.07 0.08 1</diffuse></material></visual>
+        <visual name="horizontal_band_2"><pose>0 -3.06 -1.6 0 0 0</pose><geometry><box><size>6.1 0.08 0.10</size></box></geometry><material><ambient>0.05 0.05 0.06 1</ambient><diffuse>0.07 0.07 0.08 1</diffuse></material></visual>
+        <visual name="horizontal_band_3"><pose>0 -3.06 1.6 0 0 0</pose><geometry><box><size>6.1 0.08 0.10</size></box></geometry><material><ambient>0.05 0.05 0.06 1</ambient><diffuse>0.07 0.07 0.08 1</diffuse></material></visual>
+        <visual name="horizontal_band_4"><pose>0 -3.06 4.8 0 0 0</pose><geometry><box><size>6.1 0.08 0.10</size></box></geometry><material><ambient>0.05 0.05 0.06 1</ambient><diffuse>0.07 0.07 0.08 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="warehouse_north_east">
+      <static>true</static>
+      <pose>16 14 3 0 0 0.15</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>12 8 6</size></box></geometry></collision>
+        <visual name="body"><geometry><box><size>12 8 6</size></box></geometry><material><ambient>0.33 0.35 0.36 1</ambient><diffuse>0.43 0.45 0.47 1</diffuse><specular>0.08 0.08 0.08 1</specular></material></visual>
+        <visual name="loading_door_1"><pose>-3.2 -4.04 -1.1 0 0 0</pose><geometry><box><size>2.0 0.06 2.2</size></box></geometry><material><ambient>0.10 0.11 0.12 1</ambient><diffuse>0.15 0.16 0.17 1</diffuse></material></visual>
+        <visual name="loading_door_2"><pose>1.0 -4.04 -1.1 0 0 0</pose><geometry><box><size>2.0 0.06 2.2</size></box></geometry><material><ambient>0.10 0.11 0.12 1</ambient><diffuse>0.15 0.16 0.17 1</diffuse></material></visual>
+        <visual name="roof_sawtooth_1"><pose>-3.0 0 3.35 0 0.35 0</pose><geometry><box><size>3.2 8.4 0.35</size></box></geometry><material><ambient>0.20 0.22 0.23 1</ambient><diffuse>0.28 0.30 0.31 1</diffuse></material></visual>
+        <visual name="roof_sawtooth_2"><pose>3.0 0 3.35 0 -0.35 0</pose><geometry><box><size>3.2 8.4 0.35</size></box></geometry><material><ambient>0.20 0.22 0.23 1</ambient><diffuse>0.28 0.30 0.31 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="parking_garage_south_east">
+      <static>true</static>
+      <pose>18 -14 4 0 0 -0.12</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>8 10 8</size></box></geometry></collision>
+        <visual name="body"><geometry><box><size>8 10 8</size></box></geometry><material><ambient>0.42 0.43 0.42 1</ambient><diffuse>0.52 0.53 0.52 1</diffuse><specular>0.06 0.06 0.06 1</specular></material></visual>
+        <visual name="floor_gap_1"><pose>0 -5.04 -2.4 0 0 0</pose><geometry><box><size>6.8 0.05 0.55</size></box></geometry><material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.12 0.12 0.12 1</diffuse></material></visual>
+        <visual name="floor_gap_2"><pose>0 -5.04 0.0 0 0 0</pose><geometry><box><size>6.8 0.05 0.55</size></box></geometry><material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.12 0.12 0.12 1</diffuse></material></visual>
+        <visual name="floor_gap_3"><pose>0 -5.04 2.4 0 0 0</pose><geometry><box><size>6.8 0.05 0.55</size></box></geometry><material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.12 0.12 0.12 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="skybridge_and_overhead_wires">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="link">
+        <collision name="skybridge_collision">
+          <pose>8 3.2 4.2 0 0 0</pose>
+          <geometry><box><size>14 1.0 1.0</size></box></geometry>
+        </collision>
+        <visual name="skybridge_body">
+          <pose>8 3.2 4.2 0 0 0</pose>
+          <geometry><box><size>14 1.0 1.0</size></box></geometry>
+          <material><ambient>0.24 0.28 0.31 1</ambient><diffuse>0.31 0.36 0.40 1</diffuse><specular>0.18 0.18 0.18 1</specular></material>
+        </visual>
+        <visual name="skybridge_glass">
+          <pose>8 2.66 4.25 0 0 0</pose>
+          <geometry><box><size>13.5 0.04 0.62</size></box></geometry>
+          <material><ambient>0.08 0.16 0.23 0.8</ambient><diffuse>0.15 0.30 0.42 0.8</diffuse><specular>0.65 0.65 0.7 1</specular></material>
+        </visual>
+        <collision name="wire_1_collision"><pose>-3 -6 5.3 0 1.5708 0</pose><geometry><cylinder><radius>0.035</radius><length>12</length></cylinder></geometry></collision>
+        <visual name="wire_1"><pose>-3 -6 5.3 0 1.5708 0</pose><geometry><cylinder><radius>0.035</radius><length>12</length></cylinder></geometry><material><ambient>0.04 0.04 0.04 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual>
+        <collision name="wire_2_collision"><pose>-3 -7.2 5.0 0 1.5708 0</pose><geometry><cylinder><radius>0.025</radius><length>12</length></cylinder></geometry></collision>
+        <visual name="wire_2"><pose>-3 -7.2 5.0 0 1.5708 0</pose><geometry><cylinder><radius>0.025</radius><length>12</length></cylinder></geometry><material><ambient>0.04 0.04 0.04 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="street_furniture_and_vehicles">
+      <static>true</static>
+      <link name="link">
+        <collision name="car_1_collision"><pose>-7 -2.2 0.55 0 0 0</pose><geometry><box><size>2.8 1.2 0.9</size></box></geometry></collision>
+        <visual name="car_1_body"><pose>-7 -2.2 0.55 0 0 0</pose><geometry><box><size>2.8 1.2 0.9</size></box></geometry><material><ambient>0.12 0.18 0.30 1</ambient><diffuse>0.18 0.28 0.48 1</diffuse><specular>0.45 0.45 0.48 1</specular></material></visual>
+        <collision name="car_2_collision"><pose>5 2.1 0.55 0 0 0.04</pose><geometry><box><size>2.6 1.15 0.85</size></box></geometry></collision>
+        <visual name="car_2_body"><pose>5 2.1 0.55 0 0 0.04</pose><geometry><box><size>2.6 1.15 0.85</size></box></geometry><material><ambient>0.34 0.08 0.07 1</ambient><diffuse>0.58 0.13 0.10 1</diffuse><specular>0.42 0.36 0.34 1</specular></material></visual>
+        <collision name="delivery_van_collision"><pose>10 -2.2 0.75 0 0 0</pose><geometry><box><size>3.4 1.35 1.3</size></box></geometry></collision>
+        <visual name="delivery_van"><pose>10 -2.2 0.75 0 0 0</pose><geometry><box><size>3.4 1.35 1.3</size></box></geometry><material><ambient>0.80 0.80 0.76 1</ambient><diffuse>0.92 0.92 0.88 1</diffuse><specular>0.25 0.25 0.25 1</specular></material></visual>
+
+        <collision name="lamp_1_pole"><pose>-3.5 4.0 1.55 0 0 0</pose><geometry><cylinder><radius>0.055</radius><length>3.1</length></cylinder></geometry></collision>
+        <visual name="lamp_1_pole_visual"><pose>-3.5 4.0 1.55 0 0 0</pose><geometry><cylinder><radius>0.055</radius><length>3.1</length></cylinder></geometry><material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.12 0.12 0.12 1</diffuse></material></visual>
+        <visual name="lamp_1_head"><pose>-3.5 4.0 3.15 0 0 0</pose><geometry><sphere><radius>0.18</radius></sphere></geometry><material><ambient>0.95 0.82 0.50 1</ambient><diffuse>1.0 0.88 0.56 1</diffuse><emissive>0.25 0.20 0.10 1</emissive></material></visual>
+
+        <collision name="lamp_2_pole"><pose>3.5 -4.0 1.55 0 0 0</pose><geometry><cylinder><radius>0.055</radius><length>3.1</length></cylinder></geometry></collision>
+        <visual name="lamp_2_pole_visual"><pose>3.5 -4.0 1.55 0 0 0</pose><geometry><cylinder><radius>0.055</radius><length>3.1</length></cylinder></geometry><material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.12 0.12 0.12 1</diffuse></material></visual>
+        <visual name="lamp_2_head"><pose>3.5 -4.0 3.15 0 0 0</pose><geometry><sphere><radius>0.18</radius></sphere></geometry><material><ambient>0.95 0.82 0.50 1</ambient><diffuse>1.0 0.88 0.56 1</diffuse><emissive>0.25 0.20 0.10 1</emissive></material></visual>
+
+        <collision name="tree_1_trunk"><pose>-5.5 5.8 0.7 0 0 0</pose><geometry><cylinder><radius>0.12</radius><length>1.4</length></cylinder></geometry></collision>
+        <visual name="tree_1_trunk_visual"><pose>-5.5 5.8 0.7 0 0 0</pose><geometry><cylinder><radius>0.12</radius><length>1.4</length></cylinder></geometry><material><ambient>0.20 0.12 0.06 1</ambient><diffuse>0.29 0.17 0.09 1</diffuse></material></visual>
+        <collision name="tree_1_crown"><pose>-5.5 5.8 2.05 0 0 0</pose><geometry><sphere><radius>0.85</radius></sphere></geometry></collision>
+        <visual name="tree_1_crown_visual"><pose>-5.5 5.8 2.05 0 0 0</pose><geometry><sphere><radius>0.85</radius></sphere></geometry><material><ambient>0.13 0.32 0.16 1</ambient><diffuse>0.18 0.44 0.23 1</diffuse></material></visual>
+
+        <collision name="tree_2_trunk"><pose>6.5 -5.8 0.7 0 0 0</pose><geometry><cylinder><radius>0.12</radius><length>1.4</length></cylinder></geometry></collision>
+        <visual name="tree_2_trunk_visual"><pose>6.5 -5.8 0.7 0 0 0</pose><geometry><cylinder><radius>0.12</radius><length>1.4</length></cylinder></geometry><material><ambient>0.20 0.12 0.06 1</ambient><diffuse>0.29 0.17 0.09 1</diffuse></material></visual>
+        <collision name="tree_2_crown"><pose>6.5 -5.8 2.05 0 0 0</pose><geometry><sphere><radius>0.85</radius></sphere></geometry></collision>
+        <visual name="tree_2_crown_visual"><pose>6.5 -5.8 2.05 0 0 0</pose><geometry><sphere><radius>0.85</radius></sphere></geometry><material><ambient>0.13 0.32 0.16 1</ambient><diffuse>0.18 0.44 0.23 1</diffuse></material></visual>
+
+        <collision name="road_sign_collision"><pose>-2.5 -5.4 1.2 0 0 0</pose><geometry><box><size>0.65 0.08 0.65</size></box></geometry></collision>
+        <visual name="road_sign"><pose>-2.5 -5.4 1.2 0 0 0</pose><geometry><box><size>0.65 0.08 0.65</size></box></geometry><material><ambient>0.08 0.30 0.12 1</ambient><diffuse>0.10 0.48 0.18 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      </link>
+    </model>
+
+    <model name="urban_intersection_detail_layer">
+      <static>true</static>
+      <link name="link">
+        <visual name="crosswalk_west_1"><pose>-4.0 -2.1 0.055 0 0 0</pose><geometry><box><size>0.18 1.3 0.015</size></box></geometry><material><ambient>0.88 0.90 0.88 1</ambient><diffuse>0.94 0.96 0.94 1</diffuse></material></visual>
+        <visual name="crosswalk_west_2"><pose>-4.5 -2.1 0.055 0 0 0</pose><geometry><box><size>0.18 1.3 0.015</size></box></geometry><material><ambient>0.88 0.90 0.88 1</ambient><diffuse>0.94 0.96 0.94 1</diffuse></material></visual>
+        <visual name="crosswalk_west_3"><pose>-5.0 -2.1 0.055 0 0 0</pose><geometry><box><size>0.18 1.3 0.015</size></box></geometry><material><ambient>0.88 0.90 0.88 1</ambient><diffuse>0.94 0.96 0.94 1</diffuse></material></visual>
+        <visual name="crosswalk_west_4"><pose>-5.5 -2.1 0.055 0 0 0</pose><geometry><box><size>0.18 1.3 0.015</size></box></geometry><material><ambient>0.88 0.90 0.88 1</ambient><diffuse>0.94 0.96 0.94 1</diffuse></material></visual>
+        <visual name="crosswalk_east_1"><pose>4.0 2.1 0.055 0 0 0</pose><geometry><box><size>0.18 1.3 0.015</size></box></geometry><material><ambient>0.88 0.90 0.88 1</ambient><diffuse>0.94 0.96 0.94 1</diffuse></material></visual>
+        <visual name="crosswalk_east_2"><pose>4.5 2.1 0.055 0 0 0</pose><geometry><box><size>0.18 1.3 0.015</size></box></geometry><material><ambient>0.88 0.90 0.88 1</ambient><diffuse>0.94 0.96 0.94 1</diffuse></material></visual>
+        <visual name="crosswalk_east_3"><pose>5.0 2.1 0.055 0 0 0</pose><geometry><box><size>0.18 1.3 0.015</size></box></geometry><material><ambient>0.88 0.90 0.88 1</ambient><diffuse>0.94 0.96 0.94 1</diffuse></material></visual>
+        <visual name="crosswalk_east_4"><pose>5.5 2.1 0.055 0 0 0</pose><geometry><box><size>0.18 1.3 0.015</size></box></geometry><material><ambient>0.88 0.90 0.88 1</ambient><diffuse>0.94 0.96 0.94 1</diffuse></material></visual>
+        <visual name="crosswalk_north_1"><pose>-2.1 4.0 0.056 0 0 0</pose><geometry><box><size>1.3 0.18 0.015</size></box></geometry><material><ambient>0.88 0.90 0.88 1</ambient><diffuse>0.94 0.96 0.94 1</diffuse></material></visual>
+        <visual name="crosswalk_north_2"><pose>-2.1 4.5 0.056 0 0 0</pose><geometry><box><size>1.3 0.18 0.015</size></box></geometry><material><ambient>0.88 0.90 0.88 1</ambient><diffuse>0.94 0.96 0.94 1</diffuse></material></visual>
+        <visual name="crosswalk_north_3"><pose>-2.1 5.0 0.056 0 0 0</pose><geometry><box><size>1.3 0.18 0.015</size></box></geometry><material><ambient>0.88 0.90 0.88 1</ambient><diffuse>0.94 0.96 0.94 1</diffuse></material></visual>
+        <visual name="crosswalk_north_4"><pose>-2.1 5.5 0.056 0 0 0</pose><geometry><box><size>1.3 0.18 0.015</size></box></geometry><material><ambient>0.88 0.90 0.88 1</ambient><diffuse>0.94 0.96 0.94 1</diffuse></material></visual>
+        <visual name="crosswalk_south_1"><pose>2.1 -4.0 0.056 0 0 0</pose><geometry><box><size>1.3 0.18 0.015</size></box></geometry><material><ambient>0.88 0.90 0.88 1</ambient><diffuse>0.94 0.96 0.94 1</diffuse></material></visual>
+        <visual name="crosswalk_south_2"><pose>2.1 -4.5 0.056 0 0 0</pose><geometry><box><size>1.3 0.18 0.015</size></box></geometry><material><ambient>0.88 0.90 0.88 1</ambient><diffuse>0.94 0.96 0.94 1</diffuse></material></visual>
+        <visual name="crosswalk_south_3"><pose>2.1 -5.0 0.056 0 0 0</pose><geometry><box><size>1.3 0.18 0.015</size></box></geometry><material><ambient>0.88 0.90 0.88 1</ambient><diffuse>0.94 0.96 0.94 1</diffuse></material></visual>
+        <visual name="crosswalk_south_4"><pose>2.1 -5.5 0.056 0 0 0</pose><geometry><box><size>1.3 0.18 0.015</size></box></geometry><material><ambient>0.88 0.90 0.88 1</ambient><diffuse>0.94 0.96 0.94 1</diffuse></material></visual>
+
+        <collision name="signal_1_pole_collision"><pose>-3.8 -3.8 1.4 0 0 0</pose><geometry><cylinder><radius>0.045</radius><length>2.8</length></cylinder></geometry></collision>
+        <visual name="signal_1_pole"><pose>-3.8 -3.8 1.4 0 0 0</pose><geometry><cylinder><radius>0.045</radius><length>2.8</length></cylinder></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.10 0.10 0.10 1</diffuse></material></visual>
+        <visual name="signal_1_case"><pose>-3.8 -3.8 2.8 0 0 0</pose><geometry><box><size>0.35 0.18 0.75</size></box></geometry><material><ambient>0.03 0.03 0.03 1</ambient><diffuse>0.05 0.05 0.05 1</diffuse></material></visual>
+        <visual name="signal_1_red"><pose>-3.8 -3.91 3.04 0 0 0</pose><geometry><sphere><radius>0.075</radius></sphere></geometry><material><ambient>0.50 0.02 0.02 1</ambient><diffuse>0.90 0.03 0.03 1</diffuse><emissive>0.22 0.02 0.02 1</emissive></material></visual>
+        <visual name="signal_1_green"><pose>-3.8 -3.91 2.55 0 0 0</pose><geometry><sphere><radius>0.075</radius></sphere></geometry><material><ambient>0.02 0.35 0.08 1</ambient><diffuse>0.02 0.65 0.12 1</diffuse><emissive>0.01 0.18 0.04 1</emissive></material></visual>
+
+        <collision name="signal_2_pole_collision"><pose>3.8 3.8 1.4 0 0 0</pose><geometry><cylinder><radius>0.045</radius><length>2.8</length></cylinder></geometry></collision>
+        <visual name="signal_2_pole"><pose>3.8 3.8 1.4 0 0 0</pose><geometry><cylinder><radius>0.045</radius><length>2.8</length></cylinder></geometry><material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.10 0.10 0.10 1</diffuse></material></visual>
+        <visual name="signal_2_case"><pose>3.8 3.8 2.8 0 0 0</pose><geometry><box><size>0.35 0.18 0.75</size></box></geometry><material><ambient>0.03 0.03 0.03 1</ambient><diffuse>0.05 0.05 0.05 1</diffuse></material></visual>
+        <visual name="signal_2_yellow"><pose>3.8 3.91 2.8 0 0 0</pose><geometry><sphere><radius>0.075</radius></sphere></geometry><material><ambient>0.65 0.45 0.03 1</ambient><diffuse>0.95 0.70 0.05 1</diffuse><emissive>0.20 0.13 0.01 1</emissive></material></visual>
+
+        <collision name="bus_stop_collision"><pose>7.8 -4.15 1.1 0 0 0</pose><geometry><box><size>4.0 0.25 2.2</size></box></geometry></collision>
+        <visual name="bus_stop_roof"><pose>7.8 -4.15 2.22 0 0 0</pose><geometry><box><size>4.4 1.0 0.16</size></box></geometry><material><ambient>0.12 0.15 0.17 1</ambient><diffuse>0.18 0.22 0.25 1</diffuse><specular>0.22 0.22 0.24 1</specular></material></visual>
+        <visual name="bus_stop_glass"><pose>7.8 -4.45 1.18 0 0 0</pose><geometry><box><size>4.0 0.05 1.55</size></box></geometry><material><ambient>0.08 0.16 0.22 0.7</ambient><diffuse>0.16 0.30 0.40 0.7</diffuse><specular>0.6 0.6 0.65 1</specular></material></visual>
+        <visual name="bus_stop_bench"><pose>7.8 -4.0 0.45 0 0 0</pose><geometry><box><size>3.2 0.35 0.28</size></box></geometry><material><ambient>0.30 0.16 0.08 1</ambient><diffuse>0.44 0.24 0.12 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="hospital_complex">
+      <static>true</static>
+      <pose>-25 -14 0 0 0 0.04</pose>
+      <link name="link">
+        <collision name="main_body_collision"><pose>0 0 3.3 0 0 0</pose><geometry><box><size>13.5 7.5 6.6</size></box></geometry></collision>
+        <visual name="main_body"><pose>0 0 3.3 0 0 0</pose><geometry><box><size>13.5 7.5 6.6</size></box></geometry><material><ambient>0.72 0.76 0.76 1</ambient><diffuse>0.86 0.90 0.90 1</diffuse><specular>0.18 0.18 0.18 1</specular></material></visual>
+        <visual name="glass_lobby"><pose>0 -3.82 1.25 0 0 0</pose><geometry><box><size>5.8 0.08 2.0</size></box></geometry><material><ambient>0.08 0.18 0.25 0.8</ambient><diffuse>0.14 0.32 0.44 0.8</diffuse><specular>0.75 0.75 0.78 1</specular></material></visual>
+        <visual name="emergency_canopy"><pose>0 -4.35 2.35 0 0 0</pose><geometry><box><size>6.8 1.1 0.28</size></box></geometry><material><ambient>0.78 0.04 0.04 1</ambient><diffuse>0.95 0.07 0.06 1</diffuse><specular>0.12 0.04 0.04 1</specular></material></visual>
+        <visual name="red_cross_vertical"><pose>-5.4 -3.86 3.8 0 0 0</pose><geometry><box><size>0.38 0.08 1.55</size></box></geometry><material><ambient>0.74 0.02 0.02 1</ambient><diffuse>0.96 0.04 0.04 1</diffuse><emissive>0.08 0.01 0.01 1</emissive></material></visual>
+        <visual name="red_cross_horizontal"><pose>-5.4 -3.87 3.8 0 0 0</pose><geometry><box><size>1.55 0.08 0.38</size></box></geometry><material><ambient>0.74 0.02 0.02 1</ambient><diffuse>0.96 0.04 0.04 1</diffuse><emissive>0.08 0.01 0.01 1</emissive></material></visual>
+        <visual name="roof_pad"><pose>2.8 0 6.72 0 0 0</pose><geometry><cylinder><radius>2.0</radius><length>0.12</length></cylinder></geometry><material><ambient>0.16 0.18 0.19 1</ambient><diffuse>0.22 0.24 0.25 1</diffuse></material></visual>
+        <visual name="roof_h_bar"><pose>2.8 0 6.81 0 0 0</pose><geometry><box><size>1.45 0.28 0.04</size></box></geometry><material><ambient>0.95 0.95 0.88 1</ambient><diffuse>0.98 0.98 0.90 1</diffuse></material></visual>
+        <visual name="roof_h_cross"><pose>2.8 0 6.82 0 0 0</pose><geometry><box><size>0.28 1.45 0.04</size></box></geometry><material><ambient>0.95 0.95 0.88 1</ambient><diffuse>0.98 0.98 0.90 1</diffuse></material></visual>
+        <visual name="window_band_1"><pose>0 -3.86 2.85 0 0 0</pose><geometry><box><size>11.2 0.06 0.42</size></box></geometry><material><ambient>0.11 0.20 0.26 1</ambient><diffuse>0.18 0.33 0.43 1</diffuse><specular>0.6 0.6 0.64 1</specular></material></visual>
+        <visual name="window_band_2"><pose>0 -3.86 4.2 0 0 0</pose><geometry><box><size>11.2 0.06 0.42</size></box></geometry><material><ambient>0.11 0.20 0.26 1</ambient><diffuse>0.18 0.33 0.43 1</diffuse><specular>0.6 0.6 0.64 1</specular></material></visual>
+        <visual name="window_band_3"><pose>0 -3.86 5.55 0 0 0</pose><geometry><box><size>11.2 0.06 0.42</size></box></geometry><material><ambient>0.11 0.20 0.26 1</ambient><diffuse>0.18 0.33 0.43 1</diffuse><specular>0.6 0.6 0.64 1</specular></material></visual>
+        <visual name="side_wing"><pose>7.6 0 2.35 0 0 0</pose><geometry><box><size>4.0 6.2 4.7</size></box></geometry><material><ambient>0.62 0.67 0.68 1</ambient><diffuse>0.76 0.82 0.83 1</diffuse><specular>0.12 0.12 0.12 1</specular></material></visual>
+        <visual name="ambulance_bay_floor"><pose>-1.0 -5.6 0.06 0 0 0</pose><geometry><box><size>9.5 3.0 0.08</size></box></geometry><material><ambient>0.10 0.12 0.12 1</ambient><diffuse>0.14 0.16 0.16 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="city_vehicle_pack_hk">
+      <static>true</static>
+      <link name="link">
+        <collision name="red_taxi_collision"><pose>-21 -1.9 0.5 0 0 0.02</pose><geometry><box><size>3.0 1.25 0.9</size></box></geometry></collision>
+        <visual name="red_taxi_body"><pose>-21 -1.9 0.5 0 0 0.02</pose><geometry><box><size>3.0 1.25 0.9</size></box></geometry><material><ambient>0.55 0.02 0.02 1</ambient><diffuse>0.86 0.04 0.04 1</diffuse><specular>0.44 0.36 0.36 1</specular></material></visual>
+        <visual name="red_taxi_roof"><pose>-21 -1.9 1.05 0 0 0.02</pose><geometry><box><size>1.5 1.0 0.45</size></box></geometry><material><ambient>0.75 0.78 0.72 1</ambient><diffuse>0.94 0.96 0.88 1</diffuse><specular>0.35 0.35 0.32 1</specular></material></visual>
+        <visual name="red_taxi_light"><pose>-21 -1.9 1.35 0 0 0.02</pose><geometry><box><size>0.45 0.28 0.12</size></box></geometry><material><ambient>0.90 0.82 0.35 1</ambient><diffuse>1.0 0.90 0.40 1</diffuse><emissive>0.18 0.14 0.04 1</emissive></material></visual>
+
+        <collision name="double_decker_bus_collision"><pose>22 1.8 1.25 0 0 0</pose><geometry><box><size>5.8 1.55 2.5</size></box></geometry></collision>
+        <visual name="double_decker_bus_body"><pose>22 1.8 1.25 0 0 0</pose><geometry><box><size>5.8 1.55 2.5</size></box></geometry><material><ambient>0.55 0.03 0.03 1</ambient><diffuse>0.82 0.05 0.04 1</diffuse><specular>0.32 0.20 0.18 1</specular></material></visual>
+        <visual name="double_decker_bus_window_low"><pose>22 0.99 1.05 0 0 0</pose><geometry><box><size>5.0 0.05 0.45</size></box></geometry><material><ambient>0.05 0.13 0.18 1</ambient><diffuse>0.10 0.25 0.34 1</diffuse><specular>0.65 0.65 0.70 1</specular></material></visual>
+        <visual name="double_decker_bus_window_high"><pose>22 0.99 2.0 0 0 0</pose><geometry><box><size>5.0 0.05 0.55</size></box></geometry><material><ambient>0.05 0.13 0.18 1</ambient><diffuse>0.10 0.25 0.34 1</diffuse><specular>0.65 0.65 0.70 1</specular></material></visual>
+        <visual name="double_decker_bus_front_screen"><pose>24.93 1.8 2.0 0 0 0</pose><geometry><box><size>0.05 1.15 0.55</size></box></geometry><material><ambient>0.92 0.72 0.08 1</ambient><diffuse>1.0 0.82 0.12 1</diffuse><emissive>0.16 0.10 0.02 1</emissive></material></visual>
+
+        <collision name="hk_tram_collision"><pose>1.9 19 1.05 0 0 0</pose><geometry><box><size>1.35 5.2 2.1</size></box></geometry></collision>
+        <visual name="hk_tram_body"><pose>1.9 19 1.05 0 0 0</pose><geometry><box><size>1.35 5.2 2.1</size></box></geometry><material><ambient>0.03 0.35 0.18 1</ambient><diffuse>0.04 0.56 0.28 1</diffuse><specular>0.22 0.30 0.25 1</specular></material></visual>
+        <visual name="hk_tram_upper_windows"><pose>1.19 19 1.55 0 0 0</pose><geometry><box><size>0.05 4.5 0.55</size></box></geometry><material><ambient>0.07 0.16 0.22 1</ambient><diffuse>0.13 0.30 0.42 1</diffuse><specular>0.55 0.55 0.60 1</specular></material></visual>
+        <visual name="hk_tram_track_left"><pose>1.48 19 0.075 0 0 0</pose><geometry><box><size>0.08 6.4 0.05</size></box></geometry><material><ambient>0.36 0.36 0.34 1</ambient><diffuse>0.48 0.48 0.46 1</diffuse><specular>0.45 0.45 0.45 1</specular></material></visual>
+        <visual name="hk_tram_track_right"><pose>2.32 19 0.075 0 0 0</pose><geometry><box><size>0.08 6.4 0.05</size></box></geometry><material><ambient>0.36 0.36 0.34 1</ambient><diffuse>0.48 0.48 0.46 1</diffuse><specular>0.45 0.45 0.45 1</specular></material></visual>
+
+        <collision name="hospital_ambulance_collision"><pose>-23.8 -20.1 0.65 0 0 0.04</pose><geometry><box><size>3.4 1.35 1.3</size></box></geometry></collision>
+        <visual name="hospital_ambulance_body"><pose>-23.8 -20.1 0.65 0 0 0.04</pose><geometry><box><size>3.4 1.35 1.3</size></box></geometry><material><ambient>0.86 0.86 0.82 1</ambient><diffuse>0.98 0.98 0.93 1</diffuse><specular>0.26 0.26 0.24 1</specular></material></visual>
+        <visual name="hospital_ambulance_red_stripe"><pose>-23.8 -20.82 0.75 0 0 0.04</pose><geometry><box><size>2.8 0.05 0.22</size></box></geometry><material><ambient>0.75 0.03 0.03 1</ambient><diffuse>0.96 0.05 0.05 1</diffuse></material></visual>
+        <visual name="hospital_ambulance_light"><pose>-23.8 -20.1 1.42 0 0 0.04</pose><geometry><box><size>0.75 0.42 0.15</size></box></geometry><material><ambient>0.04 0.20 0.65 1</ambient><diffuse>0.06 0.32 0.95 1</diffuse><emissive>0.02 0.08 0.24 1</emissive></material></visual>
+      </link>
+    </model>
+
+    <model name="pedestrian_crowd">
+      <static>true</static>
+      <link name="link">
+        <collision name="ped_a_collision"><pose>-4.6 3.65 0.75 0 0 0</pose><geometry><cylinder><radius>0.18</radius><length>1.5</length></cylinder></geometry></collision>
+        <visual name="ped_a_body"><pose>-4.6 3.65 0.78 0 0 0</pose><geometry><cylinder><radius>0.18</radius><length>1.05</length></cylinder></geometry><material><ambient>0.08 0.20 0.42 1</ambient><diffuse>0.12 0.32 0.62 1</diffuse></material></visual>
+        <visual name="ped_a_head"><pose>-4.6 3.65 1.45 0 0 0</pose><geometry><sphere><radius>0.17</radius></sphere></geometry><material><ambient>0.60 0.43 0.30 1</ambient><diffuse>0.76 0.56 0.40 1</diffuse></material></visual>
+        <visual name="ped_a_bag"><pose>-4.78 3.65 0.95 0 0 0</pose><geometry><box><size>0.10 0.28 0.42</size></box></geometry><material><ambient>0.04 0.04 0.05 1</ambient><diffuse>0.07 0.07 0.08 1</diffuse></material></visual>
+
+        <collision name="ped_b_collision"><pose>-5.2 4.15 0.75 0 0 0</pose><geometry><cylinder><radius>0.18</radius><length>1.5</length></cylinder></geometry></collision>
+        <visual name="ped_b_body"><pose>-5.2 4.15 0.78 0 0 0</pose><geometry><cylinder><radius>0.18</radius><length>1.05</length></cylinder></geometry><material><ambient>0.42 0.09 0.10 1</ambient><diffuse>0.65 0.14 0.16 1</diffuse></material></visual>
+        <visual name="ped_b_head"><pose>-5.2 4.15 1.45 0 0 0</pose><geometry><sphere><radius>0.17</radius></sphere></geometry><material><ambient>0.55 0.38 0.27 1</ambient><diffuse>0.72 0.50 0.36 1</diffuse></material></visual>
+
+        <collision name="ped_c_collision"><pose>4.55 -3.85 0.75 0 0 0</pose><geometry><cylinder><radius>0.18</radius><length>1.5</length></cylinder></geometry></collision>
+        <visual name="ped_c_body"><pose>4.55 -3.85 0.78 0 0 0</pose><geometry><cylinder><radius>0.18</radius><length>1.05</length></cylinder></geometry><material><ambient>0.11 0.34 0.18 1</ambient><diffuse>0.16 0.52 0.27 1</diffuse></material></visual>
+        <visual name="ped_c_head"><pose>4.55 -3.85 1.45 0 0 0</pose><geometry><sphere><radius>0.17</radius></sphere></geometry><material><ambient>0.62 0.45 0.31 1</ambient><diffuse>0.78 0.58 0.42 1</diffuse></material></visual>
+
+        <collision name="ped_d_collision"><pose>5.1 -4.3 0.75 0 0 0</pose><geometry><cylinder><radius>0.18</radius><length>1.5</length></cylinder></geometry></collision>
+        <visual name="ped_d_body"><pose>5.1 -4.3 0.78 0 0 0</pose><geometry><cylinder><radius>0.18</radius><length>1.05</length></cylinder></geometry><material><ambient>0.50 0.37 0.08 1</ambient><diffuse>0.78 0.58 0.12 1</diffuse></material></visual>
+        <visual name="ped_d_head"><pose>5.1 -4.3 1.45 0 0 0</pose><geometry><sphere><radius>0.17</radius></sphere></geometry><material><ambient>0.42 0.29 0.20 1</ambient><diffuse>0.62 0.44 0.32 1</diffuse></material></visual>
+
+        <collision name="ped_e_collision"><pose>8.4 -4.45 0.75 0 0 0</pose><geometry><cylinder><radius>0.18</radius><length>1.5</length></cylinder></geometry></collision>
+        <visual name="ped_e_body"><pose>8.4 -4.45 0.78 0 0 0</pose><geometry><cylinder><radius>0.18</radius><length>1.05</length></cylinder></geometry><material><ambient>0.24 0.16 0.40 1</ambient><diffuse>0.36 0.24 0.62 1</diffuse></material></visual>
+        <visual name="ped_e_head"><pose>8.4 -4.45 1.45 0 0 0</pose><geometry><sphere><radius>0.17</radius></sphere></geometry><material><ambient>0.60 0.42 0.28 1</ambient><diffuse>0.76 0.54 0.38 1</diffuse></material></visual>
+
+        <collision name="ped_f_collision"><pose>-27.4 -19.0 0.75 0 0 0</pose><geometry><cylinder><radius>0.18</radius><length>1.5</length></cylinder></geometry></collision>
+        <visual name="ped_f_body"><pose>-27.4 -19.0 0.78 0 0 0</pose><geometry><cylinder><radius>0.18</radius><length>1.05</length></cylinder></geometry><material><ambient>0.80 0.80 0.76 1</ambient><diffuse>0.96 0.96 0.90 1</diffuse></material></visual>
+        <visual name="ped_f_head"><pose>-27.4 -19.0 1.45 0 0 0</pose><geometry><sphere><radius>0.17</radius></sphere></geometry><material><ambient>0.58 0.42 0.30 1</ambient><diffuse>0.74 0.55 0.41 1</diffuse></material></visual>
+        <visual name="ped_f_medical_case"><pose>-27.2 -19.0 0.75 0 0 0</pose><geometry><box><size>0.18 0.26 0.28</size></box></geometry><material><ambient>0.70 0.03 0.03 1</ambient><diffuse>0.95 0.06 0.06 1</diffuse></material></visual>
+
+        <collision name="ped_g_collision"><pose>-22.6 -18.7 0.75 0 0 0</pose><geometry><cylinder><radius>0.18</radius><length>1.5</length></cylinder></geometry></collision>
+        <visual name="ped_g_body"><pose>-22.6 -18.7 0.78 0 0 0</pose><geometry><cylinder><radius>0.18</radius><length>1.05</length></cylinder></geometry><material><ambient>0.08 0.08 0.10 1</ambient><diffuse>0.12 0.12 0.15 1</diffuse></material></visual>
+        <visual name="ped_g_head"><pose>-22.6 -18.7 1.45 0 0 0</pose><geometry><sphere><radius>0.17</radius></sphere></geometry><material><ambient>0.55 0.39 0.27 1</ambient><diffuse>0.72 0.51 0.36 1</diffuse></material></visual>
+
+        <collision name="ped_h_collision"><pose>-1.8 18.0 0.75 0 0 0</pose><geometry><cylinder><radius>0.18</radius><length>1.5</length></cylinder></geometry></collision>
+        <visual name="ped_h_body"><pose>-1.8 18.0 0.78 0 0 0</pose><geometry><cylinder><radius>0.18</radius><length>1.05</length></cylinder></geometry><material><ambient>0.10 0.28 0.32 1</ambient><diffuse>0.14 0.42 0.48 1</diffuse></material></visual>
+        <visual name="ped_h_head"><pose>-1.8 18.0 1.45 0 0 0</pose><geometry><sphere><radius>0.17</radius></sphere></geometry><material><ambient>0.58 0.41 0.29 1</ambient><diffuse>0.74 0.53 0.39 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="hong_kong_landmark_skyline">
+      <static>true</static>
+      <link name="link">
+        <visual name="victoria_harbour_water"><pose>0 39 0.035 0 0 0</pose><geometry><box><size>74 5.8 0.03</size></box></geometry><material><ambient>0.04 0.18 0.28 1</ambient><diffuse>0.07 0.32 0.48 1</diffuse><specular>0.55 0.60 0.68 1</specular></material></visual>
+        <visual name="harbour_prom_field"><pose>0 35.2 0.06 0 0 0</pose><geometry><box><size>74 2.0 0.08</size></box></geometry><material><ambient>0.22 0.22 0.20 1</ambient><diffuse>0.32 0.32 0.29 1</diffuse><specular>0.05 0.05 0.05 1</specular></material></visual>
+        <visual name="star_ferry_hull"><pose>7.5 38.5 0.35 0 0 0.08</pose><geometry><box><size>4.8 1.3 0.7</size></box></geometry><material><ambient>0.03 0.28 0.16 1</ambient><diffuse>0.05 0.45 0.25 1</diffuse><specular>0.16 0.18 0.16 1</specular></material></visual>
+        <visual name="star_ferry_cabin"><pose>7.5 38.5 0.92 0 0 0.08</pose><geometry><box><size>3.4 1.0 0.65</size></box></geometry><material><ambient>0.82 0.78 0.58 1</ambient><diffuse>0.96 0.92 0.70 1</diffuse><specular>0.18 0.18 0.14 1</specular></material></visual>
+
+        <collision name="two_ifc_collision"><pose>-30 31 13.5 0 0 0</pose><geometry><box><size>4.4 4.4 27</size></box></geometry></collision>
+        <visual name="two_ifc_core"><pose>-30 31 13.5 0 0 0</pose><geometry><box><size>4.4 4.4 27</size></box></geometry><material><ambient>0.11 0.16 0.20 1</ambient><diffuse>0.17 0.28 0.35 1</diffuse><specular>0.78 0.78 0.82 1</specular></material></visual>
+        <visual name="two_ifc_crown"><pose>-30 31 27.6 0 0 0</pose><geometry><box><size>3.2 3.2 1.2</size></box></geometry><material><ambient>0.12 0.18 0.23 1</ambient><diffuse>0.18 0.30 0.38 1</diffuse><specular>0.78 0.78 0.82 1</specular></material></visual>
+        <visual name="two_ifc_spire"><pose>-30 31 29.2 0 0 0</pose><geometry><cylinder><radius>0.08</radius><length>2.2</length></cylinder></geometry><material><ambient>0.55 0.58 0.58 1</ambient><diffuse>0.70 0.74 0.74 1</diffuse><specular>0.6 0.6 0.6 1</specular></material></visual>
+        <visual name="two_ifc_window_grid_a"><pose>-30 28.78 10.0 0 0 0</pose><geometry><box><size>3.8 0.05 0.28</size></box></geometry><material><ambient>0.42 0.58 0.66 1</ambient><diffuse>0.58 0.76 0.86 1</diffuse><emissive>0.03 0.06 0.08 1</emissive></material></visual>
+        <visual name="two_ifc_window_grid_b"><pose>-30 28.78 15.5 0 0 0</pose><geometry><box><size>3.8 0.05 0.28</size></box></geometry><material><ambient>0.42 0.58 0.66 1</ambient><diffuse>0.58 0.76 0.86 1</diffuse><emissive>0.03 0.06 0.08 1</emissive></material></visual>
+        <visual name="two_ifc_window_grid_c"><pose>-30 28.78 21.0 0 0 0</pose><geometry><box><size>3.8 0.05 0.28</size></box></geometry><material><ambient>0.42 0.58 0.66 1</ambient><diffuse>0.58 0.76 0.86 1</diffuse><emissive>0.03 0.06 0.08 1</emissive></material></visual>
+
+        <collision name="bank_of_china_collision"><pose>-22 31 12.0 0 0 0</pose><geometry><box><size>5.0 5.0 24</size></box></geometry></collision>
+        <visual name="bank_of_china_core"><pose>-22 31 12.0 0 0 0</pose><geometry><box><size>5.0 5.0 24</size></box></geometry><material><ambient>0.10 0.17 0.22 1</ambient><diffuse>0.16 0.28 0.36 1</diffuse><specular>0.75 0.75 0.82 1</specular></material></visual>
+        <visual name="bank_of_china_cross_brace_a"><pose>-23.0 28.47 12.0 0 0.45 0</pose><geometry><box><size>0.16 0.08 24.8</size></box></geometry><material><ambient>0.72 0.78 0.78 1</ambient><diffuse>0.92 0.96 0.96 1</diffuse><emissive>0.04 0.05 0.05 1</emissive></material></visual>
+        <visual name="bank_of_china_cross_brace_b"><pose>-21.0 28.47 12.0 0 -0.45 0</pose><geometry><box><size>0.16 0.08 24.8</size></box></geometry><material><ambient>0.72 0.78 0.78 1</ambient><diffuse>0.92 0.96 0.96 1</diffuse><emissive>0.04 0.05 0.05 1</emissive></material></visual>
+        <visual name="bank_of_china_crown_left"><pose>-23.2 31 24.7 0 0.55 0</pose><geometry><box><size>0.8 5.1 2.0</size></box></geometry><material><ambient>0.12 0.20 0.26 1</ambient><diffuse>0.18 0.32 0.42 1</diffuse><specular>0.75 0.75 0.82 1</specular></material></visual>
+        <visual name="bank_of_china_crown_right"><pose>-20.8 31 24.7 0 -0.55 0</pose><geometry><box><size>0.8 5.1 2.0</size></box></geometry><material><ambient>0.12 0.20 0.26 1</ambient><diffuse>0.18 0.32 0.42 1</diffuse><specular>0.75 0.75 0.82 1</specular></material></visual>
+
+        <collision name="hk_convention_centre_collision"><pose>-10 32 3.0 0 0 0</pose><geometry><box><size>13.5 6.0 6.0</size></box></geometry></collision>
+        <visual name="hk_convention_centre_base"><pose>-10 32 2.0 0 0 0</pose><geometry><box><size>13.5 6.0 4.0</size></box></geometry><material><ambient>0.36 0.36 0.34 1</ambient><diffuse>0.50 0.50 0.48 1</diffuse><specular>0.20 0.20 0.20 1</specular></material></visual>
+        <visual name="hk_convention_centre_roof"><pose>-10 32 5.1 0 1.5708 0</pose><geometry><cylinder><radius>2.2</radius><length>14.0</length></cylinder></geometry><material><ambient>0.28 0.31 0.33 1</ambient><diffuse>0.42 0.46 0.48 1</diffuse><specular>0.35 0.35 0.36 1</specular></material></visual>
+        <visual name="hk_convention_centre_glass"><pose>-10 28.96 2.55 0 0 0</pose><geometry><box><size>11.8 0.06 2.0</size></box></geometry><material><ambient>0.06 0.16 0.24 0.8</ambient><diffuse>0.12 0.28 0.42 0.8</diffuse><specular>0.72 0.72 0.78 1</specular></material></visual>
+
+        <collision name="clock_tower_collision"><pose>4.5 32 5.0 0 0 0</pose><geometry><box><size>2.2 2.2 10.0</size></box></geometry></collision>
+        <visual name="clock_tower_body"><pose>4.5 32 5.0 0 0 0</pose><geometry><box><size>2.2 2.2 10.0</size></box></geometry><material><ambient>0.44 0.33 0.24 1</ambient><diffuse>0.60 0.46 0.33 1</diffuse><specular>0.08 0.06 0.04 1</specular></material></visual>
+        <visual name="clock_tower_roof"><pose>4.5 32 10.25 0 0 0</pose><geometry><box><size>2.8 2.8 0.55</size></box></geometry><material><ambient>0.13 0.13 0.12 1</ambient><diffuse>0.20 0.20 0.18 1</diffuse></material></visual>
+        <visual name="clock_face"><pose>4.5 30.88 7.6 1.5708 0 0</pose><geometry><cylinder><radius>0.55</radius><length>0.06</length></cylinder></geometry><material><ambient>0.88 0.80 0.55 1</ambient><diffuse>1.0 0.92 0.65 1</diffuse><emissive>0.09 0.07 0.03 1</emissive></material></visual>
+        <visual name="clock_hand_vertical"><pose>4.5 30.84 7.68 0 0 0</pose><geometry><box><size>0.05 0.04 0.42</size></box></geometry><material><ambient>0.05 0.05 0.04 1</ambient><diffuse>0.08 0.08 0.06 1</diffuse></material></visual>
+        <visual name="clock_hand_horizontal"><pose>4.65 30.83 7.6 0 0 0</pose><geometry><box><size>0.36 0.04 0.05</size></box></geometry><material><ambient>0.05 0.05 0.04 1</ambient><diffuse>0.08 0.08 0.06 1</diffuse></material></visual>
+
+        <collision name="victoria_peak_tower_collision"><pose>17 32 7.0 0 0 0</pose><geometry><box><size>6.5 4.0 14.0</size></box></geometry></collision>
+        <visual name="victoria_peak_tower_core"><pose>17 32 7.0 0 0 0</pose><geometry><box><size>6.5 4.0 14.0</size></box></geometry><material><ambient>0.12 0.14 0.16 1</ambient><diffuse>0.18 0.22 0.24 1</diffuse><specular>0.42 0.42 0.42 1</specular></material></visual>
+        <visual name="victoria_peak_tower_deck"><pose>17 32 12.4 0 0 0</pose><geometry><box><size>9.5 5.2 1.0</size></box></geometry><material><ambient>0.32 0.33 0.33 1</ambient><diffuse>0.46 0.47 0.47 1</diffuse><specular>0.32 0.32 0.32 1</specular></material></visual>
+        <visual name="victoria_peak_tower_glow_strip"><pose>17 29.95 10.0 0 0 0</pose><geometry><box><size>5.6 0.05 0.35</size></box></geometry><material><ambient>0.40 0.58 0.78 1</ambient><diffuse>0.58 0.78 1.0 1</diffuse><emissive>0.06 0.10 0.16 1</emissive></material></visual>
+      </link>
+    </model>
+
+    <light type="point" name="hospital_rooftop_beacon">
+      <pose>-22.2 -14 8.4 0 0 0</pose>
+      <diffuse>0.95 0.05 0.04 1</diffuse>
+      <specular>0.35 0.05 0.05 1</specular>
+      <attenuation>
+        <range>18</range>
+        <constant>0.5</constant>
+        <linear>0.06</linear>
+        <quadratic>0.01</quadratic>
+      </attenuation>
+    </light>
+
+    <light type="point" name="harbour_skyline_glow">
+      <pose>-18 30 18 0 0 0</pose>
+      <diffuse>0.32 0.48 0.66 1</diffuse>
+      <specular>0.12 0.18 0.25 1</specular>
+      <attenuation>
+        <range>45</range>
+        <constant>0.8</constant>
+        <linear>0.015</linear>
+        <quadratic>0.002</quadratic>
+      </attenuation>
+    </light>
+
+    <gui fullscreen="0">
+      <camera name="user_camera">
+        <pose>-13 -18 12 0 0.52 0.75</pose>
+        <view_controller>orbit</view_controller>
+      </camera>
+    </gui>
+
+  </world>
+</sdf>

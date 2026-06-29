@@ -1,0 +1,36 @@
+<launch>
+  <!-- Body frame to sensor mount frames. These are simulation defaults;
+       keep algorithm calibration files authoritative for final tuning. -->
+
+  <node pkg="tf2_ros" type="static_transform_publisher"
+        name="tf_base_to_imu"
+        args="0 0 0 0 0 0 base_link imu_link"/>
+
+  <node pkg="tf2_ros" type="static_transform_publisher"
+        name="tf_body_to_base"
+        args="0 0 0 0 0 0 body base_link"/>
+
+  <node pkg="tf2_ros" type="static_transform_publisher"
+        name="tf_base_to_d435"
+        args="0.08 0 0 0 0.175 0 base_link d435_link"/>
+
+  <node pkg="tf2_ros" type="static_transform_publisher"
+        name="tf_d435_to_infra1"
+        args="0 0.025 0 0 0 0 d435_link d435_infra1_optical_frame"/>
+
+  <node pkg="tf2_ros" type="static_transform_publisher"
+        name="tf_d435_to_infra2"
+        args="0 -0.025 0 0 0 0 d435_link d435_infra2_optical_frame"/>
+
+  <node pkg="tf2_ros" type="static_transform_publisher"
+        name="tf_d435_to_color"
+        args="0 0.015 0 0 0 0 d435_link d435_color_optical_frame"/>
+
+  <node pkg="tf2_ros" type="static_transform_publisher"
+        name="tf_d435_to_depth"
+        args="0 0.025 0 0 0 0 d435_link d435_depth_optical_frame"/>
+
+  <node pkg="tf2_ros" type="static_transform_publisher"
+        name="tf_base_to_mid360"
+        args="0 0 -0.04 0 0 0 base_link mid360_link"/>
+</launch>

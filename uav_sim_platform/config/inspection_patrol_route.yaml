@@ -1,0 +1,15 @@
+target_height: 1.8
+hover_time: 1.5
+tolerance: 0.35
+rate: 20
+auto_land: true
+
+waypoints:
+  - {label: "start_gate", x: -11.0, y: -8.0, z: 1.8, yaw: 0.0}
+  - {label: "inspection_panel", x: 7.0, y: -8.0, z: 1.8, yaw: 0.0}
+  - {label: "patrol_vehicle", x: 6.0, y: -3.5, z: 1.8, yaw: 1.57}
+  - {label: "electrical_cabinet", x: 9.0, y: 4.0, z: 1.8, yaw: 1.57}
+  - {label: "service_van", x: -2.0, y: 8.5, z: 1.8, yaw: 3.14}
+  - {label: "rack_zone", x: -10.0, y: 4.0, z: 1.8, yaw: -1.57}
+  - {label: "pipe_columns", x: -11.4, y: -4.0, z: 1.8, yaw: -1.57}
+  - {label: "home", x: -11.0, y: -8.0, z: 1.8, yaw: 0.0}

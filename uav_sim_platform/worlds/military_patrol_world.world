@@ -1,0 +1,402 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="military_patrol_world">
+    <physics type="ode">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+      <ode>
+        <solver><type>quick</type><iters>60</iters><sor>1.2</sor></solver>
+        <constraints><cfm>0.0</cfm><erp>0.2</erp></constraints>
+      </ode>
+    </physics>
+
+    <scene>
+      <ambient>0.60 0.61 0.58 1</ambient>
+      <background>0.62 0.72 0.84 1</background>
+      <shadows>true</shadows>
+      <sky><clouds><speed>0.12</speed><humidity>0.35</humidity></clouds></sky>
+    </scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>-20 -20 45 0 0 0</pose>
+      <diffuse>0.92 0.88 0.76 1</diffuse>
+      <specular>0.18 0.18 0.16 1</specular>
+      <direction>0.45 0.35 -0.82</direction>
+    </light>
+    <light type="directional" name="cool_fill">
+      <cast_shadows>false</cast_shadows>
+      <pose>25 20 35 0 0 0</pose>
+      <diffuse>0.30 0.34 0.40 1</diffuse>
+      <direction>-0.35 -0.30 -0.85</direction>
+    </light>
+
+    <model name="training_ground">
+      <static>true</static>
+      <link name="link">
+        <collision name="ground_collision">
+          <geometry><plane><normal>0 0 1</normal><size>70 55</size></plane></geometry>
+        </collision>
+        <visual name="ground_visual">
+          <geometry><plane><normal>0 0 1</normal><size>70 55</size></plane></geometry>
+          <material>
+            <ambient>0.38 0.42 0.31 1</ambient>
+            <diffuse>0.43 0.47 0.34 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Patrol road and follow lane. -->
+    <model name="main_dirt_road">
+      <static>true</static>
+      <pose>0 -2 0.018 0 0 0.06</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>52 5.2 0.03</size></box></geometry>
+          <material><ambient>0.39 0.34 0.25 1</ambient><diffuse>0.48 0.42 0.31 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="north_service_track">
+      <static>true</static>
+      <pose>-6 11 0.018 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>36 3.0 0.03</size></box></geometry>
+          <material><ambient>0.34 0.32 0.25 1</ambient><diffuse>0.43 0.40 0.31 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="tracked_lane_left">
+      <static>true</static>
+      <pose>3 -0.9 0.04 0 0 0.06</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>30 0.18 0.04</size></box></geometry>
+          <material><ambient>0.20 0.18 0.14 1</ambient><diffuse>0.24 0.21 0.16 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="tracked_lane_right">
+      <static>true</static>
+      <pose>3 -3.1 0.04 0 0 0.06</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>30 0.18 0.04</size></box></geometry>
+          <material><ambient>0.20 0.18 0.14 1</ambient><diffuse>0.24 0.21 0.16 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Perimeter fence and gate. -->
+    <model name="fence_north">
+      <static>true</static>
+      <pose>0 20 1.0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>60 0.16 2.0</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>60 0.16 2.0</size></box></geometry>
+          <material><ambient>0.30 0.34 0.30 0.55</ambient><diffuse>0.35 0.39 0.35 0.55</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="fence_south">
+      <static>true</static>
+      <pose>0 -20 1.0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>60 0.16 2.0</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>60 0.16 2.0</size></box></geometry>
+          <material><ambient>0.30 0.34 0.30 0.55</ambient><diffuse>0.35 0.39 0.35 0.55</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="fence_east">
+      <static>true</static>
+      <pose>30 0 1.0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.16 40 2.0</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.16 40 2.0</size></box></geometry>
+          <material><ambient>0.30 0.34 0.30 0.55</ambient><diffuse>0.35 0.39 0.35 0.55</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="fence_west_upper">
+      <static>true</static>
+      <pose>-30 9.5 1.0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.16 21 2.0</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.16 21 2.0</size></box></geometry>
+          <material><ambient>0.30 0.34 0.30 0.55</ambient><diffuse>0.35 0.39 0.35 0.55</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="fence_west_lower">
+      <static>true</static>
+      <pose>-30 -14.5 1.0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.16 11 2.0</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.16 11 2.0</size></box></geometry>
+          <material><ambient>0.30 0.34 0.30 0.55</ambient><diffuse>0.35 0.39 0.35 0.55</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="gate_barrier">
+      <static>true</static>
+      <pose>-27.5 -6.8 0.55 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>4.8 0.18 0.28</size></box></geometry></collision>
+        <visual name="red_stripe"><geometry><box><size>4.8 0.18 0.28</size></box></geometry>
+          <material><ambient>0.70 0.10 0.08 1</ambient><diffuse>0.85 0.12 0.10 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Watch tower. -->
+    <model name="watch_tower">
+      <static>true</static>
+      <pose>-22 13 0 0 0 0</pose>
+      <link name="link">
+        <collision name="platform_collision"><pose>0 0 4.0 0 0 0</pose><geometry><box><size>3.0 3.0 0.25</size></box></geometry></collision>
+        <collision name="post_collision"><pose>0 0 2.0 0 0 0</pose><geometry><box><size>2.5 2.5 4.0</size></box></geometry></collision>
+        <visual name="platform"><pose>0 0 4.0 0 0 0</pose><geometry><box><size>3.0 3.0 0.25</size></box></geometry>
+          <material><ambient>0.28 0.27 0.22 1</ambient><diffuse>0.36 0.34 0.28 1</diffuse></material></visual>
+        <visual name="roof"><pose>0 0 5.0 0 0 0</pose><geometry><box><size>3.6 3.6 0.22</size></box></geometry>
+          <material><ambient>0.18 0.24 0.16 1</ambient><diffuse>0.24 0.32 0.20 1</diffuse></material></visual>
+        <visual name="post_a"><pose>-1.1 -1.1 2.0 0 0 0</pose><geometry><box><size>0.16 0.16 4.0</size></box></geometry>
+          <material><ambient>0.28 0.23 0.18 1</ambient><diffuse>0.34 0.28 0.22 1</diffuse></material></visual>
+        <visual name="post_b"><pose>1.1 -1.1 2.0 0 0 0</pose><geometry><box><size>0.16 0.16 4.0</size></box></geometry>
+          <material><ambient>0.28 0.23 0.18 1</ambient><diffuse>0.34 0.28 0.22 1</diffuse></material></visual>
+        <visual name="post_c"><pose>-1.1 1.1 2.0 0 0 0</pose><geometry><box><size>0.16 0.16 4.0</size></box></geometry>
+          <material><ambient>0.28 0.23 0.18 1</ambient><diffuse>0.34 0.28 0.22 1</diffuse></material></visual>
+        <visual name="post_d"><pose>1.1 1.1 2.0 0 0 0</pose><geometry><box><size>0.16 0.16 4.0</size></box></geometry>
+          <material><ambient>0.28 0.23 0.18 1</ambient><diffuse>0.34 0.28 0.22 1</diffuse></material></visual>
+        <visual name="rail"><pose>0 0 4.35 0 0 0</pose><geometry><box><size>3.2 3.2 0.12</size></box></geometry>
+          <material><ambient>0.18 0.20 0.18 1</ambient><diffuse>0.24 0.26 0.23 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Tents and supply area. -->
+    <model name="command_tent">
+      <static>true</static>
+      <pose>-11 12 1.1 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>7.0 4.0 2.2</size></box></geometry></collision>
+        <visual name="base"><pose>0 0 -0.45 0 0 0</pose><geometry><box><size>7.0 4.0 1.3</size></box></geometry>
+          <material><ambient>0.20 0.29 0.15 1</ambient><diffuse>0.26 0.36 0.20 1</diffuse></material></visual>
+        <visual name="roof"><pose>0 0 0.55 0 0 0.7854</pose><geometry><box><size>5.1 5.1 0.32</size></box></geometry>
+          <material><ambient>0.14 0.22 0.12 1</ambient><diffuse>0.20 0.30 0.16 1</diffuse></material></visual>
+        <visual name="door"><pose>-3.52 0 0 0 0 0</pose><geometry><box><size>0.05 1.0 1.3</size></box></geometry>
+          <material><ambient>0.08 0.10 0.08 1</ambient><diffuse>0.10 0.12 0.10 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="medical_tent">
+      <static>true</static>
+      <pose>-3 13 1.0 0 0 0.06</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>5.0 3.6 2.0</size></box></geometry></collision>
+        <visual name="base"><pose>0 0 -0.4 0 0 0</pose><geometry><box><size>5.0 3.6 1.2</size></box></geometry>
+          <material><ambient>0.31 0.33 0.25 1</ambient><diffuse>0.38 0.40 0.30 1</diffuse></material></visual>
+        <visual name="roof"><pose>0 0 0.55 0 0 0.7854</pose><geometry><box><size>4.2 4.2 0.30</size></box></geometry>
+          <material><ambient>0.24 0.28 0.20 1</ambient><diffuse>0.30 0.35 0.25 1</diffuse></material></visual>
+        <visual name="red_cross_v"><pose>-2.53 0 0.15 0 0 0</pose><geometry><box><size>0.04 0.18 0.9</size></box></geometry>
+          <material><ambient>0.75 0.05 0.05 1</ambient><diffuse>0.90 0.08 0.08 1</diffuse></material></visual>
+        <visual name="red_cross_h"><pose>-2.54 0 0.15 0 0 0</pose><geometry><box><size>0.04 0.9 0.18</size></box></geometry>
+          <material><ambient>0.75 0.05 0.05 1</ambient><diffuse>0.90 0.08 0.08 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="supply_crates">
+      <static>true</static>
+      <pose>9 11 0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><pose>0 0 0.6 0 0 0</pose><geometry><box><size>6.0 3.0 1.2</size></box></geometry></collision>
+        <visual name="crate_a"><pose>-2.0 -0.8 0.45 0 0 0</pose><geometry><box><size>1.5 1.0 0.9</size></box></geometry>
+          <material><ambient>0.38 0.29 0.18 1</ambient><diffuse>0.46 0.35 0.22 1</diffuse></material></visual>
+        <visual name="crate_b"><pose>-0.3 0.8 0.5 0 0 0.1</pose><geometry><box><size>1.6 1.1 1.0</size></box></geometry>
+          <material><ambient>0.32 0.37 0.24 1</ambient><diffuse>0.40 0.46 0.30 1</diffuse></material></visual>
+        <visual name="crate_c"><pose>1.7 -0.2 0.4 0 0 -0.2</pose><geometry><box><size>1.8 1.0 0.8</size></box></geometry>
+          <material><ambient>0.45 0.42 0.30 1</ambient><diffuse>0.52 0.49 0.36 1</diffuse></material></visual>
+        <visual name="barrel_a"><pose>2.9 0.9 0.5 0 0 0</pose><geometry><cylinder><radius>0.35</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.14 0.18 0.18 1</ambient><diffuse>0.18 0.23 0.23 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Sandbag line near the road. -->
+    <model name="sandbag_line">
+      <static>true</static>
+      <pose>-17 -5.5 0 0 0 0.05</pose>
+      <link name="link">
+        <collision name="collision"><pose>0 0 0.35 0 0 0</pose><geometry><box><size>7.0 1.2 0.7</size></box></geometry></collision>
+        <visual name="bag_01"><pose>-3.0 0 0.25 0 1.5708 0</pose><geometry><cylinder><radius>0.28</radius><length>0.9</length></cylinder></geometry><material><ambient>0.55 0.49 0.34 1</ambient><diffuse>0.65 0.58 0.40 1</diffuse></material></visual>
+        <visual name="bag_02"><pose>-2.1 0.15 0.25 0 1.5708 0.1</pose><geometry><cylinder><radius>0.28</radius><length>0.9</length></cylinder></geometry><material><ambient>0.55 0.49 0.34 1</ambient><diffuse>0.65 0.58 0.40 1</diffuse></material></visual>
+        <visual name="bag_03"><pose>-1.2 -0.05 0.25 0 1.5708 0</pose><geometry><cylinder><radius>0.28</radius><length>0.9</length></cylinder></geometry><material><ambient>0.55 0.49 0.34 1</ambient><diffuse>0.65 0.58 0.40 1</diffuse></material></visual>
+        <visual name="bag_04"><pose>-0.3 0.1 0.25 0 1.5708 -0.1</pose><geometry><cylinder><radius>0.28</radius><length>0.9</length></cylinder></geometry><material><ambient>0.55 0.49 0.34 1</ambient><diffuse>0.65 0.58 0.40 1</diffuse></material></visual>
+        <visual name="bag_05"><pose>0.6 -0.05 0.25 0 1.5708 0.05</pose><geometry><cylinder><radius>0.28</radius><length>0.9</length></cylinder></geometry><material><ambient>0.55 0.49 0.34 1</ambient><diffuse>0.65 0.58 0.40 1</diffuse></material></visual>
+        <visual name="bag_06"><pose>1.5 0.15 0.25 0 1.5708 0</pose><geometry><cylinder><radius>0.28</radius><length>0.9</length></cylinder></geometry><material><ambient>0.55 0.49 0.34 1</ambient><diffuse>0.65 0.58 0.40 1</diffuse></material></visual>
+        <visual name="bag_07"><pose>2.4 0 0.25 0 1.5708 -0.05</pose><geometry><cylinder><radius>0.28</radius><length>0.9</length></cylinder></geometry><material><ambient>0.55 0.49 0.34 1</ambient><diffuse>0.65 0.58 0.40 1</diffuse></material></visual>
+        <visual name="bag_top_01"><pose>-1.6 0.0 0.75 0 1.5708 0.05</pose><geometry><cylinder><radius>0.25</radius><length>0.9</length></cylinder></geometry><material><ambient>0.50 0.45 0.31 1</ambient><diffuse>0.60 0.53 0.37 1</diffuse></material></visual>
+        <visual name="bag_top_02"><pose>-0.7 0.08 0.75 0 1.5708 -0.05</pose><geometry><cylinder><radius>0.25</radius><length>0.9</length></cylinder></geometry><material><ambient>0.50 0.45 0.31 1</ambient><diffuse>0.60 0.53 0.37 1</diffuse></material></visual>
+        <visual name="bag_top_03"><pose>0.2 -0.03 0.75 0 1.5708 0.02</pose><geometry><cylinder><radius>0.25</radius><length>0.9</length></cylinder></geometry><material><ambient>0.50 0.45 0.31 1</ambient><diffuse>0.60 0.53 0.37 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- People: simple non-weaponized figures for perception and patrol targets. -->
+    <model name="gate_guard">
+      <static>true</static>
+      <pose>-24 -5.8 0 0 0 0.4</pose>
+      <link name="link">
+        <collision name="collision"><pose>0 0 0.9 0 0 0</pose><geometry><cylinder><radius>0.35</radius><length>1.8</length></cylinder></geometry></collision>
+        <visual name="boots"><pose>0 0 0.15 0 0 0</pose><geometry><box><size>0.42 0.24 0.30</size></box></geometry><material><ambient>0.04 0.04 0.04 1</ambient><diffuse>0.06 0.06 0.05 1</diffuse></material></visual>
+        <visual name="legs"><pose>0 0 0.55 0 0 0</pose><geometry><cylinder><radius>0.18</radius><length>0.75</length></cylinder></geometry><material><ambient>0.16 0.24 0.12 1</ambient><diffuse>0.22 0.32 0.16 1</diffuse></material></visual>
+        <visual name="torso"><pose>0 0 1.1 0 0 0</pose><geometry><box><size>0.55 0.28 0.85</size></box></geometry><material><ambient>0.18 0.28 0.13 1</ambient><diffuse>0.24 0.36 0.18 1</diffuse></material></visual>
+        <visual name="head"><pose>0 0 1.72 0 0 0</pose><geometry><sphere><radius>0.22</radius></sphere></geometry><material><ambient>0.62 0.45 0.32 1</ambient><diffuse>0.72 0.53 0.38 1</diffuse></material></visual>
+        <visual name="helmet"><pose>0 0 1.92 0 0 0</pose><geometry><sphere><radius>0.25</radius></sphere></geometry><material><ambient>0.12 0.18 0.10 1</ambient><diffuse>0.18 0.25 0.14 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="dog_handler">
+      <static>true</static>
+      <pose>-8 -6.2 0 0 0 -0.3</pose>
+      <link name="link">
+        <collision name="collision"><pose>0 0 0.9 0 0 0</pose><geometry><cylinder><radius>0.35</radius><length>1.8</length></cylinder></geometry></collision>
+        <visual name="legs"><pose>0 0 0.5 0 0 0</pose><geometry><cylinder><radius>0.18</radius><length>0.8</length></cylinder></geometry><material><ambient>0.18 0.25 0.13 1</ambient><diffuse>0.25 0.35 0.18 1</diffuse></material></visual>
+        <visual name="torso"><pose>0 0 1.08 0 0 0</pose><geometry><box><size>0.58 0.30 0.82</size></box></geometry><material><ambient>0.20 0.30 0.16 1</ambient><diffuse>0.27 0.39 0.21 1</diffuse></material></visual>
+        <visual name="head"><pose>0 0 1.70 0 0 0</pose><geometry><sphere><radius>0.22</radius></sphere></geometry><material><ambient>0.60 0.43 0.31 1</ambient><diffuse>0.70 0.51 0.36 1</diffuse></material></visual>
+        <visual name="arm_leash"><pose>0.36 -0.16 1.15 0.0 1.2 -0.8</pose><geometry><cylinder><radius>0.035</radius><length>0.85</length></cylinder></geometry><material><ambient>0.05 0.05 0.04 1</ambient><diffuse>0.08 0.08 0.06 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="tower_observer">
+      <static>true</static>
+      <pose>-22 13 4.12 0 0 2.6</pose>
+      <link name="link">
+        <collision name="collision"><pose>0 0 0.7 0 0 0</pose><geometry><cylinder><radius>0.28</radius><length>1.4</length></cylinder></geometry></collision>
+        <visual name="body"><pose>0 0 0.55 0 0 0</pose><geometry><box><size>0.48 0.28 0.75</size></box></geometry><material><ambient>0.17 0.25 0.13 1</ambient><diffuse>0.24 0.34 0.18 1</diffuse></material></visual>
+        <visual name="head"><pose>0 0 1.08 0 0 0</pose><geometry><sphere><radius>0.20</radius></sphere></geometry><material><ambient>0.62 0.45 0.32 1</ambient><diffuse>0.72 0.53 0.38 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="maintenance_person">
+      <static>true</static>
+      <pose>10.8 9.1 0 0 0 -1.2</pose>
+      <link name="link">
+        <collision name="collision"><pose>0 0 0.85 0 0 0</pose><geometry><cylinder><radius>0.33</radius><length>1.7</length></cylinder></geometry></collision>
+        <visual name="legs"><pose>0 0 0.45 0 0 0</pose><geometry><cylinder><radius>0.17</radius><length>0.75</length></cylinder></geometry><material><ambient>0.16 0.22 0.12 1</ambient><diffuse>0.22 0.31 0.17 1</diffuse></material></visual>
+        <visual name="vest"><pose>0 0 1.06 0 0 0</pose><geometry><box><size>0.56 0.30 0.78</size></box></geometry><material><ambient>0.55 0.42 0.10 1</ambient><diffuse>0.72 0.55 0.13 1</diffuse></material></visual>
+        <visual name="head"><pose>0 0 1.64 0 0 0</pose><geometry><sphere><radius>0.21</radius></sphere></geometry><material><ambient>0.62 0.45 0.32 1</ambient><diffuse>0.72 0.53 0.38 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Patrol dog, built from primitives so the scene has no asset dependency. -->
+    <model name="patrol_dog">
+      <static>true</static>
+      <pose>-7.0 -5.2 0.35 0 0 -0.15</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>1.0 0.32 0.55</size></box></geometry></collision>
+        <visual name="body"><geometry><box><size>0.95 0.30 0.45</size></box></geometry><material><ambient>0.16 0.11 0.07 1</ambient><diffuse>0.22 0.15 0.09 1</diffuse></material></visual>
+        <visual name="head"><pose>0.55 0 0.14 0 0 0</pose><geometry><sphere><radius>0.22</radius></sphere></geometry><material><ambient>0.14 0.10 0.07 1</ambient><diffuse>0.20 0.14 0.09 1</diffuse></material></visual>
+        <visual name="snout"><pose>0.72 0 0.10 0 1.5708 0</pose><geometry><cylinder><radius>0.08</radius><length>0.22</length></cylinder></geometry><material><ambient>0.05 0.04 0.03 1</ambient><diffuse>0.08 0.06 0.04 1</diffuse></material></visual>
+        <visual name="ear_l"><pose>0.50 0.12 0.33 0.4 0 0</pose><geometry><box><size>0.08 0.05 0.24</size></box></geometry><material><ambient>0.08 0.06 0.04 1</ambient><diffuse>0.12 0.08 0.05 1</diffuse></material></visual>
+        <visual name="ear_r"><pose>0.50 -0.12 0.33 -0.4 0 0</pose><geometry><box><size>0.08 0.05 0.24</size></box></geometry><material><ambient>0.08 0.06 0.04 1</ambient><diffuse>0.12 0.08 0.05 1</diffuse></material></visual>
+        <visual name="leg_fl"><pose>0.30 0.11 -0.32 0 0 0</pose><geometry><cylinder><radius>0.045</radius><length>0.58</length></cylinder></geometry><material><ambient>0.10 0.07 0.05 1</ambient><diffuse>0.15 0.10 0.06 1</diffuse></material></visual>
+        <visual name="leg_fr"><pose>0.30 -0.11 -0.32 0 0 0</pose><geometry><cylinder><radius>0.045</radius><length>0.58</length></cylinder></geometry><material><ambient>0.10 0.07 0.05 1</ambient><diffuse>0.15 0.10 0.06 1</diffuse></material></visual>
+        <visual name="leg_bl"><pose>-0.32 0.11 -0.32 0 0 0</pose><geometry><cylinder><radius>0.045</radius><length>0.58</length></cylinder></geometry><material><ambient>0.10 0.07 0.05 1</ambient><diffuse>0.15 0.10 0.06 1</diffuse></material></visual>
+        <visual name="leg_br"><pose>-0.32 -0.11 -0.32 0 0 0</pose><geometry><cylinder><radius>0.045</radius><length>0.58</length></cylinder></geometry><material><ambient>0.10 0.07 0.05 1</ambient><diffuse>0.15 0.10 0.06 1</diffuse></material></visual>
+        <visual name="tail"><pose>-0.58 0 0.16 0 1.0 0</pose><geometry><cylinder><radius>0.04</radius><length>0.45</length></cylinder></geometry><material><ambient>0.10 0.07 0.05 1</ambient><diffuse>0.15 0.10 0.06 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Small patrol car. -->
+    <model name="scout_car">
+      <static>true</static>
+      <pose>-1.5 -2.1 0.65 0 0 0.08</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>3.8 2.0 1.3</size></box></geometry></collision>
+        <visual name="body"><pose>0 0 0.0 0 0 0</pose><geometry><box><size>3.8 1.8 0.85</size></box></geometry><material><ambient>0.16 0.22 0.13 1</ambient><diffuse>0.22 0.30 0.18 1</diffuse></material></visual>
+        <visual name="hood"><pose>1.1 0 0.35 0 0 0</pose><geometry><box><size>1.2 1.7 0.35</size></box></geometry><material><ambient>0.20 0.27 0.16 1</ambient><diffuse>0.28 0.36 0.22 1</diffuse></material></visual>
+        <visual name="cabin"><pose>-0.55 0 0.58 0 0 0</pose><geometry><box><size>1.3 1.55 0.78</size></box></geometry><material><ambient>0.12 0.16 0.11 1</ambient><diffuse>0.18 0.23 0.15 1</diffuse></material></visual>
+        <visual name="windshield"><pose>-0.20 -0.79 0.70 0 0 0</pose><geometry><box><size>0.85 0.04 0.42</size></box></geometry><material><ambient>0.04 0.07 0.09 1</ambient><diffuse>0.07 0.11 0.14 1</diffuse></material></visual>
+        <visual name="wheel_fl"><pose>1.1 0.95 -0.34 1.5708 0 0</pose><geometry><cylinder><radius>0.38</radius><length>0.25</length></cylinder></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material></visual>
+        <visual name="wheel_fr"><pose>1.1 -0.95 -0.34 1.5708 0 0</pose><geometry><cylinder><radius>0.38</radius><length>0.25</length></cylinder></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material></visual>
+        <visual name="wheel_rl"><pose>-1.2 0.95 -0.34 1.5708 0 0</pose><geometry><cylinder><radius>0.38</radius><length>0.25</length></cylinder></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material></visual>
+        <visual name="wheel_rr"><pose>-1.2 -0.95 -0.34 1.5708 0 0</pose><geometry><cylinder><radius>0.38</radius><length>0.25</length></cylinder></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material></visual>
+        <visual name="beacon"><pose>-1.0 0 1.05 0 0 0</pose><geometry><cylinder><radius>0.16</radius><length>0.16</length></cylinder></geometry><material><ambient>0.92 0.48 0.04 1</ambient><diffuse>1.0 0.55 0.05 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Non-functional tank prop for military-style obstacle and follow target. -->
+    <model name="tank_static_prop">
+      <static>true</static>
+      <pose>7.5 -1.1 0.9 0 0 0.06</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>5.2 3.0 1.8</size></box></geometry></collision>
+        <visual name="left_track"><pose>0 1.25 -0.35 0 0 0</pose><geometry><box><size>5.4 0.55 0.72</size></box></geometry><material><ambient>0.06 0.07 0.06 1</ambient><diffuse>0.10 0.11 0.09 1</diffuse></material></visual>
+        <visual name="right_track"><pose>0 -1.25 -0.35 0 0 0</pose><geometry><box><size>5.4 0.55 0.72</size></box></geometry><material><ambient>0.06 0.07 0.06 1</ambient><diffuse>0.10 0.11 0.09 1</diffuse></material></visual>
+        <visual name="hull"><pose>0 0 0.05 0 0 0</pose><geometry><box><size>5.0 2.5 1.0</size></box></geometry><material><ambient>0.17 0.23 0.13 1</ambient><diffuse>0.24 0.32 0.18 1</diffuse></material></visual>
+        <visual name="front_slope"><pose>1.7 0 0.35 0 0.35 0</pose><geometry><box><size>1.2 2.45 0.45</size></box></geometry><material><ambient>0.20 0.27 0.16 1</ambient><diffuse>0.28 0.36 0.22 1</diffuse></material></visual>
+        <visual name="turret"><pose>-0.45 0 0.85 0 0 0</pose><geometry><box><size>1.9 1.65 0.75</size></box></geometry><material><ambient>0.19 0.25 0.15 1</ambient><diffuse>0.27 0.35 0.21 1</diffuse></material></visual>
+        <visual name="barrel"><pose>1.35 0 0.88 0 1.5708 0</pose><geometry><cylinder><radius>0.10</radius><length>2.8</length></cylinder></geometry><material><ambient>0.12 0.15 0.11 1</ambient><diffuse>0.18 0.22 0.15 1</diffuse></material></visual>
+        <visual name="roadwheel_l1"><pose>-1.7 1.58 -0.38 1.5708 0 0</pose><geometry><cylinder><radius>0.28</radius><length>0.12</length></cylinder></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.05 0.05 0.04 1</diffuse></material></visual>
+        <visual name="roadwheel_l2"><pose>-0.6 1.58 -0.38 1.5708 0 0</pose><geometry><cylinder><radius>0.28</radius><length>0.12</length></cylinder></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.05 0.05 0.04 1</diffuse></material></visual>
+        <visual name="roadwheel_l3"><pose>0.5 1.58 -0.38 1.5708 0 0</pose><geometry><cylinder><radius>0.28</radius><length>0.12</length></cylinder></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.05 0.05 0.04 1</diffuse></material></visual>
+        <visual name="roadwheel_l4"><pose>1.6 1.58 -0.38 1.5708 0 0</pose><geometry><cylinder><radius>0.28</radius><length>0.12</length></cylinder></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.05 0.05 0.04 1</diffuse></material></visual>
+        <visual name="roadwheel_r1"><pose>-1.7 -1.58 -0.38 1.5708 0 0</pose><geometry><cylinder><radius>0.28</radius><length>0.12</length></cylinder></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.05 0.05 0.04 1</diffuse></material></visual>
+        <visual name="roadwheel_r2"><pose>-0.6 -1.58 -0.38 1.5708 0 0</pose><geometry><cylinder><radius>0.28</radius><length>0.12</length></cylinder></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.05 0.05 0.04 1</diffuse></material></visual>
+        <visual name="roadwheel_r3"><pose>0.5 -1.58 -0.38 1.5708 0 0</pose><geometry><cylinder><radius>0.28</radius><length>0.12</length></cylinder></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.05 0.05 0.04 1</diffuse></material></visual>
+        <visual name="roadwheel_r4"><pose>1.6 -1.58 -0.38 1.5708 0 0</pose><geometry><cylinder><radius>0.28</radius><length>0.12</length></cylinder></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.05 0.05 0.04 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Follow/patrol checkpoints visible from the UAV camera and top view. -->
+    <model name="wp_01_helipad">
+      <static>true</static>
+      <pose>-18 -13 0.04 0 0 0</pose>
+      <link name="link"><visual name="disc"><geometry><cylinder><radius>1.0</radius><length>0.06</length></cylinder></geometry><material><ambient>0.08 0.55 0.90 1</ambient><diffuse>0.10 0.65 1.0 1</diffuse></material></visual></link>
+    </model>
+    <model name="wp_02_gate">
+      <static>true</static>
+      <pose>-23 -6.5 0.04 0 0 0</pose>
+      <link name="link"><visual name="disc"><geometry><cylinder><radius>0.45</radius><length>0.06</length></cylinder></geometry><material><ambient>0.10 0.90 0.20 1</ambient><diffuse>0.12 1.0 0.25 1</diffuse></material></visual></link>
+    </model>
+    <model name="wp_03_k9">
+      <static>true</static>
+      <pose>-7 -5.8 0.04 0 0 0</pose>
+      <link name="link"><visual name="disc"><geometry><cylinder><radius>0.45</radius><length>0.06</length></cylinder></geometry><material><ambient>0.85 0.55 0.10 1</ambient><diffuse>1.0 0.65 0.12 1</diffuse></material></visual></link>
+    </model>
+    <model name="wp_04_car_follow">
+      <static>true</static>
+      <pose>-0.5 -2.2 0.04 0 0 0</pose>
+      <link name="link"><visual name="disc"><geometry><cylinder><radius>0.45</radius><length>0.06</length></cylinder></geometry><material><ambient>0.75 0.15 0.95 1</ambient><diffuse>0.85 0.20 1.0 1</diffuse></material></visual></link>
+    </model>
+    <model name="wp_05_tank_follow">
+      <static>true</static>
+      <pose>8.5 -1.2 0.04 0 0 0</pose>
+      <link name="link"><visual name="disc"><geometry><cylinder><radius>0.45</radius><length>0.06</length></cylinder></geometry><material><ambient>0.95 0.18 0.12 1</ambient><diffuse>1.0 0.22 0.15 1</diffuse></material></visual></link>
+    </model>
+    <model name="wp_06_supply">
+      <static>true</static>
+      <pose>11 9.5 0.04 0 0 0</pose>
+      <link name="link"><visual name="disc"><geometry><cylinder><radius>0.45</radius><length>0.06</length></cylinder></geometry><material><ambient>0.95 0.85 0.10 1</ambient><diffuse>1.0 0.92 0.12 1</diffuse></material></visual></link>
+    </model>
+    <model name="wp_07_tower">
+      <static>true</static>
+      <pose>-20 12 0.04 0 0 0</pose>
+      <link name="link"><visual name="disc"><geometry><cylinder><radius>0.45</radius><length>0.06</length></cylinder></geometry><material><ambient>0.10 0.90 0.90 1</ambient><diffuse>0.12 1.0 1.0 1</diffuse></material></visual></link>
+    </model>
+
+    <model name="follow_route_line_a">
+      <static>true</static>
+      <pose>-11.5 -5.0 0.055 0 0 0.18</pose>
+      <link name="link"><visual name="line"><geometry><box><size>12.5 0.08 0.04</size></box></geometry><material><ambient>0.1 0.8 1.0 1</ambient><diffuse>0.1 0.9 1.0 1</diffuse></material></visual></link>
+    </model>
+    <model name="follow_route_line_b">
+      <static>true</static>
+      <pose>4.0 -1.7 0.055 0 0 0.08</pose>
+      <link name="link"><visual name="line"><geometry><box><size>18.0 0.08 0.04</size></box></geometry><material><ambient>0.1 0.8 1.0 1</ambient><diffuse>0.1 0.9 1.0 1</diffuse></material></visual></link>
+    </model>
+    <model name="patrol_route_line_c">
+      <static>true</static>
+      <pose>0.5 10.5 0.055 0 0 0</pose>
+      <link name="link"><visual name="line"><geometry><box><size>24.0 0.08 0.04</size></box></geometry><material><ambient>0.1 0.8 1.0 1</ambient><diffuse>0.1 0.9 1.0 1</diffuse></material></visual></link>
+    </model>
+
+    <gui fullscreen="0">
+      <camera name="user_camera">
+        <pose>0 -3 34 0 1.5707 1.5707</pose>
+        <view_controller>orbit</view_controller>
+      </camera>
+    </gui>
+  </world>
+</sdf>

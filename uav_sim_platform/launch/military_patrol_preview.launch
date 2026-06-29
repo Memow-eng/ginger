@@ -1,0 +1,35 @@
+<!--
+  Gazebo-only visual preview for the military patrol/follow scene.
+
+  Usage:
+    roslaunch uav_sim_platform military_patrol_preview.launch
+-->
+<launch>
+  <arg name="gui" default="true"/>
+  <arg name="world" default="$(find uav_sim_platform)/worlds/military_patrol_world.world"/>
+  <arg name="model" default="iris_stereo_lidar"/>
+  <arg name="speed" default="2.4"/>
+  <arg name="loop" default="true"/>
+  <arg name="marker" default="true"/>
+
+  <include file="$(find uav_sim_platform)/launch/gazebo_only.launch">
+    <arg name="world" value="$(arg world)"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="model" value="$(arg model)"/>
+    <arg name="x" value="-18.0"/>
+    <arg name="y" value="-13.0"/>
+    <arg name="z" value="0.1"/>
+    <arg name="Y" value="0.4"/>
+  </include>
+
+  <rosparam command="load" ns="military_patrol_preview"
+            file="$(find uav_sim_platform)/config/military_patrol_route.yaml"/>
+  <node pkg="uav_sim_platform" type="military_patrol_preview.py"
+        name="military_patrol_preview" output="screen">
+    <param name="model" value="$(arg model)"/>
+    <param name="speed" value="$(arg speed)"/>
+    <param name="loop" value="$(arg loop)"/>
+    <param name="marker" value="$(arg marker)"/>
+    <param name="start_delay" value="2.0"/>
+  </node>
+</launch>

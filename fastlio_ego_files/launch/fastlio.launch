@@ -1,0 +1,18 @@
+<launch>
+    <!-- FAST-LIO2 for Gazebo simulation with Mid-360 -->
+    <arg name="config" default="$(find uav_sim_platform)/config/fastlio_mid360_sim.yaml"/>
+    <arg name="rviz" default="false"/>
+
+    <node pkg="fast_lio" type="fastlio_mapping" name="fastlio_mapping"
+          output="screen" required="true">
+        <rosparam command="load" file="$(arg config)"/>
+    </node>
+
+    <!-- FAST-LIO outputs in "camera_init" frame; bridge to map frame -->
+    <node pkg="tf2_ros" type="static_transform_publisher"
+          name="tf_map_to_camera_init"
+          args="0 0 0 0 0 0 map camera_init"/>
+
+    <node if="$(arg rviz)" pkg="rviz" type="rviz" name="rviz_fastlio"
+          args="-d $(find uav_sim_platform)/rviz/fastlio.rviz"/>
+</launch>

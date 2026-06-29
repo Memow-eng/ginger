@@ -1,0 +1,47 @@
+<launch>
+    <!--
+      一键启动: Gazebo + PX4 + FAST-LIO + EGO-Planner + 执行桥接
+      Usage:
+        roslaunch uav_sim_platform fastlio_ego.launch
+        roslaunch uav_sim_platform fastlio_ego.launch world:=... max_vel:=3.0
+        ginger ego
+    -->
+    <arg name="world" default="$(find uav_sim_platform)/worlds/white_obstacle_world.world"/>
+    <arg name="gui" default="true"/>
+    <arg name="rviz" default="true"/>
+    <arg name="hover_alt" default="2.5"/>
+    <arg name="max_vel" default="2.0"/>
+    <arg name="max_acc" default="3.0"/>
+    <arg name="odom_topic" default="/Odometry"/>
+    <arg name="cloud_topic" default="/cloud_registered"/>
+
+    <!-- ========== 1. Gazebo + PX4 SITL + MAVROS ========== -->
+    <include file="$(find uav_sim_platform)/launch/sim_platform.launch">
+        <arg name="world" value="$(arg world)"/>
+        <arg name="gui" value="$(arg gui)"/>
+        <arg name="rviz" value="false"/>
+    </include>
+
+    <!-- ========== 2. FAST-LIO2 (LiDAR-Inertial Odometry) ========== -->
+    <include file="$(find uav_sim_platform)/launch/fastlio.launch">
+        <arg name="rviz" value="false"/>
+    </include>
+
+    <!-- ========== 3. EGO-Planner (Obstacle Avoidance Planning) ========== -->
+    <include file="$(find uav_sim_platform)/launch/ego_planner_sim.launch">
+        <arg name="odom_topic" value="$(arg odom_topic)"/>
+        <arg name="cloud_topic" value="$(arg cloud_topic)"/>
+        <arg name="max_vel" value="$(arg max_vel)"/>
+        <arg name="max_acc" value="$(arg max_acc)"/>
+        <arg name="rviz" value="false"/>
+    </include>
+
+    <!-- ========== 4. Trajectory Execution Bridge ========== -->
+    <node pkg="uav_sim_platform" type="ego_bridge.py" name="ego_bridge"
+          output="screen"
+          args="--hover_alt $(arg hover_alt) --max_vel $(arg max_vel)"/>
+
+    <!-- ========== 5. Unified RViz ========== -->
+    <node if="$(arg rviz)" pkg="rviz" type="rviz" name="rviz_all"
+          args="-d $(find uav_sim_platform)/rviz/fastlio_ego.rviz"/>
+</launch>

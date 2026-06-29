@@ -1,0 +1,40 @@
+<!--
+  Gazebo-only SO3 replay for Aerobatic-Planner-style trajectories.
+
+  This is the smooth visualization path: no PX4, no MAVROS, no arming.
+  Generate a CSV first, for example:
+    python3 $(rospack find uav_sim_platform)/scripts/aerobatic/flip_traj.py \
+      [maneuver gate_course] [out /tmp/ginger_gate_course.csv]
+
+  Then:
+    roslaunch uav_sim_platform aerobatic_so3_replay.launch csv:=/tmp/ginger_gate_course.csv
+-->
+<launch>
+  <arg name="world" default="$(find uav_sim_platform)/worlds/aerobatic_arena.world"/>
+  <arg name="sdf"   default="$(find uav_sim_platform)/models/iris_aerobatic/model.sdf"/>
+  <arg name="model" default="iris_aerobatic"/>
+  <arg name="csv"   default="/tmp/ginger_gate_course.csv"/>
+  <arg name="gui"   default="true"/>
+  <arg name="rate"  default="120.0"/>
+  <arg name="speed" default="1.0"/>
+  <arg name="loop"  default="false"/>
+  <arg name="t2w"   default="4.0"/>
+
+  <include file="$(find uav_sim_platform)/launch/gazebo_only.launch">
+    <arg name="world" value="$(arg world)"/>
+    <arg name="sdf"   value="$(arg sdf)"/>
+    <arg name="model" value="$(arg model)"/>
+    <arg name="gui"   value="$(arg gui)"/>
+    <arg name="publish_sensor_tf" value="false"/>
+  </include>
+
+  <node pkg="uav_sim_platform" type="so3_replay.py" name="aerobatic_so3_replay"
+        output="screen">
+    <param name="csv" value="$(arg csv)"/>
+    <param name="model" value="$(arg model)"/>
+    <param name="rate" value="$(arg rate)"/>
+    <param name="speed" value="$(arg speed)"/>
+    <param name="loop" value="$(arg loop)"/>
+    <param name="t2w" value="$(arg t2w)"/>
+  </node>
+</launch>

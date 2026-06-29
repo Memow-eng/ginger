@@ -1,0 +1,48 @@
+## FAST-LIO2 simulation config for Gazebo Mid-360-style LiDAR.
+## Default path uses gazebo_ros_block_laser on /mid360/points so the base
+## ginger model works without the optional Livox simulation plugin.
+
+feature_extract_enable: false
+point_filter_num: 2
+max_iteration: 3
+filter_size_corner: 0.5
+filter_size_surf: 0.3
+filter_size_map: 0.5
+cube_side_length: 80.0
+runtime_pos_log_enable: false
+
+common:
+    lid_topic: "/mid360/points"
+    # lid_topic: "/livox/lidar"          # Optional: livox_laser_simulation plugin
+    imu_topic: "/uav/imu/data"
+    time_sync_en: false
+    time_offset_lidar_to_imu: 0.0
+
+preprocess:
+    lidar_type: 2                        # PointCloud2 from gazebo_ros_block_laser
+    scan_line: 16
+    scan_rate: 10
+    blind: 0.5
+
+mapping:
+    acc_cov: 0.1
+    gyr_cov: 0.1
+    b_acc_cov: 0.0001
+    b_gyr_cov: 0.0001
+    fov_degree: 360
+    det_range: 40.0
+    extrinsic_est_en: false
+    extrinsic_T: [0.0, 0.0, -0.04]
+    extrinsic_R: [1, 0, 0,
+                  0, 1, 0,
+                  0, 0, 1]
+
+publish:
+    path_en: true
+    scan_publish_en: true
+    dense_publish_en: true
+    scan_bodyframe_pub_en: false
+
+pcd_save:
+    pcd_save_en: false
+    interval: -1

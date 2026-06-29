@@ -1,0 +1,23 @@
+<launch>
+  <!-- FAST-LIO2 for ginger Gazebo simulation with Mid-360-style PointCloud2. -->
+  <arg name="config" default="$(find uav_sim_platform)/config/fastlio_mid360_sim.yaml"/>
+  <arg name="rviz" default="false"/>
+
+  <!-- FAST-LIO reads parameters from the global NodeHandle, not from "~". -->
+  <rosparam command="load" file="$(arg config)"/>
+
+  <node pkg="fast_lio" type="fastlio_mapping" name="fastlio_mapping"
+        output="screen" required="true"/>
+
+  <!-- FAST-LIO publishes odometry in camera_init; expose it under map for planners. -->
+  <node pkg="tf2_ros" type="static_transform_publisher"
+        name="tf_map_to_camera_init"
+        args="0 0 0 0 0 0 map camera_init"/>
+
+  <node pkg="tf2_ros" type="static_transform_publisher"
+        name="tf_map_to_world"
+        args="0 0 0 0 0 0 map world"/>
+
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="rviz_fastlio"
+        args="-d $(find uav_sim_platform)/rviz/fastlio.rviz"/>
+</launch>

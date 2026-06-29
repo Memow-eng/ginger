@@ -1,0 +1,77 @@
+<launch>
+    <!--
+      EGO-Planner for Gazebo simulation
+      Inputs: FAST-LIO odometry + registered point cloud (or D435 depth)
+      Output: /planning/pos_cmd (PositionCommand)
+    -->
+    <arg name="drone_id" default="0"/>
+    <arg name="map_size_x" default="40.0"/>
+    <arg name="map_size_y" default="40.0"/>
+    <arg name="map_size_z" default="5.0"/>
+    <arg name="odom_topic" default="/Odometry"/>
+    <arg name="cloud_topic" default="/cloud_registered"/>
+    <arg name="max_vel" default="2.0"/>
+    <arg name="max_acc" default="3.0"/>
+    <arg name="rviz" default="false"/>
+
+    <!-- EGO-Planner node -->
+    <node pkg="ego_planner" type="ego_planner_node" name="ego_planner"
+          output="screen">
+
+        <!-- Topic remapping -->
+        <remap from="~grid_map/odom" to="$(arg odom_topic)"/>
+        <remap from="~grid_map/cloud" to="$(arg cloud_topic)"/>
+
+        <!-- Grid map -->
+        <param name="grid_map/resolution" value="0.1"/>
+        <param name="grid_map/map_size_x" value="$(arg map_size_x)"/>
+        <param name="grid_map/map_size_y" value="$(arg map_size_y)"/>
+        <param name="grid_map/map_size_z" value="$(arg map_size_z)"/>
+        <param name="grid_map/local_update_range_x" value="5.5"/>
+        <param name="grid_map/local_update_range_y" value="5.5"/>
+        <param name="grid_map/local_update_range_z" value="4.5"/>
+        <param name="grid_map/obstacles_inflation" value="0.3"/>
+        <param name="grid_map/local_map_margin" value="50"/>
+        <param name="grid_map/ground_height" value="-0.1"/>
+
+        <!-- D435 intrinsics (for depth_filter when using D435 cloud) -->
+        <param name="grid_map/cx" value="424.0"/>
+        <param name="grid_map/cy" value="240.0"/>
+        <param name="grid_map/fx" value="425.0"/>
+        <param name="grid_map/fy" value="425.0"/>
+        <param name="grid_map/use_depth_filter" value="true"/>
+        <param name="grid_map/depth_filter_tolerance" value="0.15"/>
+        <param name="grid_map/depth_filter_maxdist" value="8.0"/>
+        <param name="grid_map/depth_filter_mindist" value="0.2"/>
+        <param name="grid_map/depth_filter_margin" value="1"/>
+        <param name="grid_map/cloud_to_map_en" value="true"/>
+        <param name="grid_map/frame_id" value="map"/>
+
+        <!-- Planner -->
+        <param name="planner_node/planner/max_vel" value="$(arg max_vel)"/>
+        <param name="planner_node/planner/max_acc" value="$(arg max_acc)"/>
+        <param name="planner_node/planner/max_jerk" value="10.0"/>
+        <param name="planner_node/planner/feasibility_tolerance" value="0.05"/>
+        <param name="planner_node/planner/planning_horizon" value="7.5"/>
+        <param name="planner_node/planner/use_distinctive_trajs" value="true"/>
+        <param name="planner_node/planner/drone_id" value="$(arg drone_id)"/>
+
+        <!-- Optimization -->
+        <param name="optimization/lambda_smooth" value="1.0"/>
+        <param name="optimization/lambda_obs" value="10.0"/>
+        <param name="optimization/lambda_feas" value="1.0"/>
+        <param name="optimization/lambda_fitness" value="1.0"/>
+        <param name="optimization/dist0" value="0.6"/>
+        <param name="optimization/max_iteration_num" value="3"/>
+        <param name="optimization/algorithm1" value="15"/>
+        <param name="optimization/algorithm2" value="11"/>
+    </node>
+
+    <!-- Relay: RViz 2D Nav Goal → EGO-Planner goal -->
+    <node pkg="topic_tools" type="relay" name="goal_relay"
+          args="/move_base_simple/goal /ego_planner/goal"/>
+
+    <!-- Optional RViz -->
+    <node if="$(arg rviz)" pkg="rviz" type="rviz" name="rviz_ego"
+          args="-d $(find uav_sim_platform)/rviz/ego_planner.rviz"/>
+</launch>

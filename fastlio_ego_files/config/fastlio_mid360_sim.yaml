@@ -1,0 +1,40 @@
+## FAST-LIO2 仿真配置 — Livox Mid-360 (Gazebo)
+## 放到 uav_sim_platform/config/fastlio_mid360_sim.yaml
+
+common:
+    lid_topic: "/livox/lidar"
+    # lid_topic: "/mid360/points"        # 备选: block_laser 插件
+    imu_topic: "/uav/imu/data"
+    time_sync_en: false
+    time_offset_lidar_to_imu: 0.0
+
+preprocess:
+    lidar_type: 1                        # 1=Livox
+    scan_line: 6
+    blind: 0.5
+    feature_extract_enable: false
+    point_filter_num: 3                  # 降采样: 每3点取1
+
+mapping:
+    acc_cov: 0.1
+    gyr_cov: 0.1
+    b_acc_cov: 0.0001
+    b_gyr_cov: 0.0001
+    fov_degree: 360
+    det_range: 40.0
+    extrinsic_est_en: false
+    # base_link → mid360_link (从 static_sensor_tf.launch 对齐)
+    extrinsic_T: [0.0, 0.0, -0.04]
+    extrinsic_R: [1, 0, 0,
+                  0, 1, 0,
+                  0, 0, 1]
+
+publish:
+    path_en: true
+    scan_publish_en: true
+    dense_publish_en: true
+    scan_bodyframe_pub_en: false
+
+pcd_save:
+    pcd_save_en: false
+    interval: -1

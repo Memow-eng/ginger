@@ -1,0 +1,2248 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="outdoor_forest_world">
+
+    <physics type="ode">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+      <ode>
+        <solver><type>quick</type><iters>50</iters><sor>1.3</sor></solver>
+        <constraints><cfm>0.0</cfm><erp>0.2</erp></constraints>
+      </ode>
+    </physics>
+
+    <scene>
+      <ambient>0.6 0.6 0.65 1</ambient>
+      <background>0.7 0.8 0.92 1</background>
+      <shadows>true</shadows>
+      <sky><clouds><speed>0.2</speed><humidity>0.3</humidity></clouds></sky>
+    </scene>
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 50 0 0 0</pose>
+      <diffuse>0.92 0.88 0.78 1</diffuse>
+      <specular>0.2 0.2 0.18 1</specular>
+      <direction>-0.4 0.3 -0.85</direction>
+    </light>
+    <light type="directional" name="fill">
+      <cast_shadows>false</cast_shadows>
+      <pose>-30 -20 40 0 0 0</pose>
+      <diffuse>0.35 0.38 0.45 1</diffuse>
+      <direction>0.4 0.3 -0.8</direction>
+    </light>
+
+    <model name="ground">
+      <static>true</static>
+      <link name="link">
+        <collision name="c"><geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry></collision>
+        <visual name="v"><geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+          <material><ambient>0.28 0.36 0.2 1</ambient><diffuse>0.28 0.36 0.2 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="trunk_0">
+      <static>true</static>
+      <pose>-11.274703050677608 -22.64735121668088 3.464602564339671 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.19448725733350855</radius><length>6.929205128679342</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.19448725733350855</radius><length>6.929205128679342</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_0a">
+      <static>true</static>
+      <pose>-11.274703050677608 -22.64735121668088 7.529205128679342 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.8751926580007885</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.8751926580007885</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_0b">
+      <static>true</static>
+      <pose>-11.274703050677608 -22.64735121668088 8.829205128679343 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.5834617720005256</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_1">
+      <static>true</static>
+      <pose>2.2964482756281086 -9.327287151419696 2.13049758074309 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.28148714663788404</radius><length>4.26099516148618</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.28148714663788404</radius><length>4.26099516148618</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_1a">
+      <static>true</static>
+      <pose>2.2964482756281086 -9.327287151419696 4.86099516148618 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.2666921598704781</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.2666921598704781</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_1b">
+      <static>true</static>
+      <pose>2.2964482756281086 -9.327287151419696 6.160995161486181 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.8444614399136521</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_2">
+      <static>true</static>
+      <pose>-29.600277859712968 -5.1139676129320755 2.1571747030428927 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.198142602668773</radius><length>4.314349406085785</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.198142602668773</radius><length>4.314349406085785</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_2a">
+      <static>true</static>
+      <pose>-29.600277859712968 -5.1139676129320755 4.914349406085785 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.8916417120094785</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.8916417120094785</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_2b">
+      <static>true</static>
+      <pose>-29.600277859712968 -5.1139676129320755 6.214349406085786 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.594427808006319</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_3">
+      <static>true</static>
+      <pose>-4.830771894879106 19.264831729666362 2.2785544125867023 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.2246477929214029</radius><length>4.557108825173405</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.2246477929214029</radius><length>4.557108825173405</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_3a">
+      <static>true</static>
+      <pose>-4.830771894879106 19.264831729666362 5.157108825173404 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.010915068146313</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.010915068146313</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_3b">
+      <static>true</static>
+      <pose>-4.830771894879106 19.264831729666362 6.457108825173405 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.6739433787642087</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_4">
+      <static>true</static>
+      <pose>8.155726233957715 26.75795443233435 3.298481634389372 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.259336094930156</radius><length>6.596963268778744</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.259336094930156</radius><length>6.596963268778744</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_4a">
+      <static>true</static>
+      <pose>8.155726233957715 26.75795443233435 7.1969632687787435 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.167012427185702</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.167012427185702</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_4b">
+      <static>true</static>
+      <pose>8.155726233957715 26.75795443233435 8.496963268778744 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.7780082847904681</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_5">
+      <static>true</static>
+      <pose>30.480326757946884 -29.11187380169911 3.9315540328595286 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.23792185726633525</radius><length>7.863108065719057</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.23792185726633525</radius><length>7.863108065719057</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_5a">
+      <static>true</static>
+      <pose>30.480326757946884 -29.11187380169911 8.463108065719057 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.0706483576985086</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.0706483576985086</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_5b">
+      <static>true</static>
+      <pose>30.480326757946884 -29.11187380169911 9.763108065719058 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.7137655717990057</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_6">
+      <static>true</static>
+      <pose>-22.767674665123998 -24.696881239141163 2.6940841042293524 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.3432252718240063</radius><length>5.388168208458705</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.3432252718240063</radius><length>5.388168208458705</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_6a">
+      <static>true</static>
+      <pose>-22.767674665123998 -24.696881239141163 5.9881682084587045 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.5445137232080284</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.5445137232080284</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_6b">
+      <static>true</static>
+      <pose>-22.767674665123998 -24.696881239141163 7.288168208458705 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.029675815472019</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_7">
+      <static>true</static>
+      <pose>-20.433511684868 4.0592101470729105 3.4375553050839143 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.2544795085451462</radius><length>6.8751106101678285</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.2544795085451462</radius><length>6.8751106101678285</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_7a">
+      <static>true</static>
+      <pose>-20.433511684868 4.0592101470729105 7.475110610167828 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.145157788453158</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.145157788453158</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_7b">
+      <static>true</static>
+      <pose>-20.433511684868 4.0592101470729105 8.775110610167829 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.7634385256354387</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_8">
+      <static>true</static>
+      <pose>3.0556458054117 -28.107083551653965 2.1341026324240233 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.2211917425638653</radius><length>4.268205264848047</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.2211917425638653</radius><length>4.268205264848047</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_8a">
+      <static>true</static>
+      <pose>3.0556458054117 -28.107083551653965 4.868205264848046 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.9953628415373938</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.9953628415373938</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_8b">
+      <static>true</static>
+      <pose>3.0556458054117 -28.107083551653965 6.168205264848046 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.6635752276915959</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_9">
+      <static>true</static>
+      <pose>11.545598283634298 -5.489277048497023 2.706831133347781 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.29711237270152774</radius><length>5.413662266695562</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.29711237270152774</radius><length>5.413662266695562</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_9a">
+      <static>true</static>
+      <pose>11.545598283634298 -5.489277048497023 6.013662266695562 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.3370056771568748</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.3370056771568748</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_9b">
+      <static>true</static>
+      <pose>11.545598283634298 -5.489277048497023 7.313662266695562 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.8913371181045833</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_10">
+      <static>true</static>
+      <pose>-2.9961999122703773 -13.414446194451696 3.7873538334256054 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.3197988867459143</radius><length>7.574707666851211</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.3197988867459143</radius><length>7.574707666851211</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_10a">
+      <static>true</static>
+      <pose>-2.9961999122703773 -13.414446194451696 8.17470766685121 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.4390949903566144</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.4390949903566144</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_10b">
+      <static>true</static>
+      <pose>-2.9961999122703773 -13.414446194451696 9.474707666851211 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.9593966602377428</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_11">
+      <static>true</static>
+      <pose>-16.377823313782216 3.6142700360376026 3.1816921335757655 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.3550274991146858</radius><length>6.363384267151531</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.3550274991146858</radius><length>6.363384267151531</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_11a">
+      <static>true</static>
+      <pose>-16.377823313782216 3.6142700360376026 6.963384267151531 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.597623746016086</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.597623746016086</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_11b">
+      <static>true</static>
+      <pose>-16.377823313782216 3.6142700360376026 8.263384267151531 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.0650824973440574</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_12">
+      <static>true</static>
+      <pose>14.684498524109927 -14.147858576808435 4.20539340685831 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.20361315565099242</radius><length>8.41078681371662</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.20361315565099242</radius><length>8.41078681371662</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_12a">
+      <static>true</static>
+      <pose>14.684498524109927 -14.147858576808435 9.010786813716619 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.9162592004294658</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.9162592004294658</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_12b">
+      <static>true</static>
+      <pose>14.684498524109927 -14.147858576808435 10.31078681371662 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.6108394669529773</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_13">
+      <static>true</static>
+      <pose>-5.2401394057454596 14.94273763304546 2.3419652029861355 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.27779262009516115</radius><length>4.683930405972271</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.27779262009516115</radius><length>4.683930405972271</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_13a">
+      <static>true</static>
+      <pose>-5.2401394057454596 14.94273763304546 5.283930405972271 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.2500667904282252</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.2500667904282252</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_13b">
+      <static>true</static>
+      <pose>-5.2401394057454596 14.94273763304546 6.583930405972271 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.8333778602854834</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_14">
+      <static>true</static>
+      <pose>-29.49073554896399 9.429383105132501 3.7202844489788296 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.2946051880554768</radius><length>7.440568897957659</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.2946051880554768</radius><length>7.440568897957659</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_14a">
+      <static>true</static>
+      <pose>-29.49073554896399 9.429383105132501 8.040568897957659 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.3257233462496456</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.3257233462496456</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_14b">
+      <static>true</static>
+      <pose>-29.49073554896399 9.429383105132501 9.34056889795766 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.8838155641664305</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_15">
+      <static>true</static>
+      <pose>24.030579957176847 -12.547654203418002 3.5644145741157334 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.2988739754210037</radius><length>7.128829148231467</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.2988739754210037</radius><length>7.128829148231467</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_15a">
+      <static>true</static>
+      <pose>24.030579957176847 -12.547654203418002 7.728829148231466 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.3449328893945167</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.3449328893945167</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_15b">
+      <static>true</static>
+      <pose>24.030579957176847 -12.547654203418002 9.028829148231466 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.8966219262630111</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_16">
+      <static>true</static>
+      <pose>5.1132930740795 -3.715269459312392 3.889927506153218 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.36893621902158746</radius><length>7.779855012306436</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.36893621902158746</radius><length>7.779855012306436</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_16a">
+      <static>true</static>
+      <pose>5.1132930740795 -3.715269459312392 8.379855012306436 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.6602129855971435</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.6602129855971435</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_16b">
+      <static>true</static>
+      <pose>5.1132930740795 -3.715269459312392 9.679855012306437 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.1068086570647624</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_17">
+      <static>true</static>
+      <pose>-1.6577064051427541 9.177436739429815 2.136506212093744 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.32029840426088474</radius><length>4.273012424187488</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.32029840426088474</radius><length>4.273012424187488</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_17a">
+      <static>true</static>
+      <pose>-1.6577064051427541 9.177436739429815 4.873012424187488 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.4413428191739812</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.4413428191739812</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_17b">
+      <static>true</static>
+      <pose>-1.6577064051427541 9.177436739429815 6.173012424187489 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.9608952127826542</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_18">
+      <static>true</static>
+      <pose>9.416246689770801 29.571948246931314 3.849330769871859 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.23691910641882985</radius><length>7.698661539743718</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.23691910641882985</radius><length>7.698661539743718</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_18a">
+      <static>true</static>
+      <pose>9.416246689770801 29.571948246931314 8.298661539743717 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.0661359788847342</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.0661359788847342</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_18b">
+      <static>true</static>
+      <pose>9.416246689770801 29.571948246931314 9.598661539743718 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.7107573192564896</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_19">
+      <static>true</static>
+      <pose>-7.309347683410508 9.456468384819665 2.0507665881250743 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.27233905725995317</radius><length>4.101533176250149</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.27233905725995317</radius><length>4.101533176250149</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_19a">
+      <static>true</static>
+      <pose>-7.309347683410508 9.456468384819665 4.701533176250148 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.2255257576697893</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.2255257576697893</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_19b">
+      <static>true</static>
+      <pose>-7.309347683410508 9.456468384819665 6.001533176250149 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.8170171717798596</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_20">
+      <static>true</static>
+      <pose>-28.226917162796134 15.63044528529629 2.2910154995420395 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.22952296673938286</radius><length>4.582030999084079</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.22952296673938286</radius><length>4.582030999084079</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_20a">
+      <static>true</static>
+      <pose>-28.226917162796134 15.63044528529629 5.182030999084079 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.0328533503272228</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.0328533503272228</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_20b">
+      <static>true</static>
+      <pose>-28.226917162796134 15.63044528529629 6.482030999084079 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.6885689002181485</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_21">
+      <static>true</static>
+      <pose>-6.979218999473467 22.028162395830563 2.181307927700312 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.2698374801898662</radius><length>4.362615855400624</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.2698374801898662</radius><length>4.362615855400624</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_21a">
+      <static>true</static>
+      <pose>-6.979218999473467 22.028162395830563 4.962615855400624 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.214268660854398</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.214268660854398</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_21b">
+      <static>true</static>
+      <pose>-6.979218999473467 22.028162395830563 6.2626158554006235 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.8095124405695986</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_22">
+      <static>true</static>
+      <pose>3.1641541852183934 22.769797239373773 3.843379635130418 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.35279689393970304</radius><length>7.686759270260836</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.35279689393970304</radius><length>7.686759270260836</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_22a">
+      <static>true</static>
+      <pose>3.1641541852183934 22.769797239373773 8.286759270260836 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.5875860227286638</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.5875860227286638</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_22b">
+      <static>true</static>
+      <pose>3.1641541852183934 22.769797239373773 9.586759270260837 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.0583906818191091</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_23">
+      <static>true</static>
+      <pose>-14.181051871110583 -6.251615932874689 2.8072351219961558 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.35683856543964343</radius><length>5.6144702439923115</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.35683856543964343</radius><length>5.6144702439923115</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_23a">
+      <static>true</static>
+      <pose>-14.181051871110583 -6.251615932874689 6.214470243992311 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.6057735444783954</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.6057735444783954</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_23b">
+      <static>true</static>
+      <pose>-14.181051871110583 -6.251615932874689 7.514470243992312 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.0705156963189304</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_24">
+      <static>true</static>
+      <pose>29.29479705369544 -22.642903840951245 2.396489889103333 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.22639137336390713</radius><length>4.792979778206666</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.22639137336390713</radius><length>4.792979778206666</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_24a">
+      <static>true</static>
+      <pose>29.29479705369544 -22.642903840951245 5.392979778206666 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.0187611801375822</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.0187611801375822</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_24b">
+      <static>true</static>
+      <pose>29.29479705369544 -22.642903840951245 6.6929797782066665 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.6791741200917214</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_25">
+      <static>true</static>
+      <pose>-17.06649064442489 -1.9323107188358897 3.325527883397575 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.23254932385970759</radius><length>6.65105576679515</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.23254932385970759</radius><length>6.65105576679515</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_25a">
+      <static>true</static>
+      <pose>-17.06649064442489 -1.9323107188358897 7.25105576679515 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.046471957368684</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.046471957368684</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_25b">
+      <static>true</static>
+      <pose>-17.06649064442489 -1.9323107188358897 8.55105576679515 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.6976479715791227</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_26">
+      <static>true</static>
+      <pose>-8.367771334737576 3.1131558697963015 4.144470332431465 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.3180987314271956</radius><length>8.28894066486293</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.3180987314271956</radius><length>8.28894066486293</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_26a">
+      <static>true</static>
+      <pose>-8.367771334737576 3.1131558697963015 8.888940664862929 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.4314442914223802</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.4314442914223802</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_26b">
+      <static>true</static>
+      <pose>-8.367771334737576 3.1131558697963015 10.18894066486293 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.9542961942815867</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_27">
+      <static>true</static>
+      <pose>0.9914517165298165 6.290750463365917 3.521450185511378 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.19079857864475802</radius><length>7.042900371022756</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.19079857864475802</radius><length>7.042900371022756</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_27a">
+      <static>true</static>
+      <pose>0.9914517165298165 6.290750463365917 7.642900371022756 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.858593603901411</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.858593603901411</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_27b">
+      <static>true</static>
+      <pose>0.9914517165298165 6.290750463365917 8.942900371022755 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.5723957359342741</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_28">
+      <static>true</static>
+      <pose>25.57011264370894 16.358108423776514 3.9676546643025725 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.3395746242393132</radius><length>7.935309328605145</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.3395746242393132</radius><length>7.935309328605145</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_28a">
+      <static>true</static>
+      <pose>25.57011264370894 16.358108423776514 8.535309328605145 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.5280858090769096</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.5280858090769096</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_28b">
+      <static>true</static>
+      <pose>25.57011264370894 16.358108423776514 9.835309328605145 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.0187238727179397</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_29">
+      <static>true</static>
+      <pose>-6.887749958958807 -7.263312396143075 2.23295846084823 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.30685791313714184</radius><length>4.46591692169646</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.30685791313714184</radius><length>4.46591692169646</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_29a">
+      <static>true</static>
+      <pose>-6.887749958958807 -7.263312396143075 5.065916921696459 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.3808606091171383</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.3808606091171383</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_29b">
+      <static>true</static>
+      <pose>-6.887749958958807 -7.263312396143075 6.36591692169646 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.9205737394114255</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_30">
+      <static>true</static>
+      <pose>-28.016139416403995 -27.82444781773246 2.46971716725387 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.21246063755441946</radius><length>4.93943433450774</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.21246063755441946</radius><length>4.93943433450774</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_30a">
+      <static>true</static>
+      <pose>-28.016139416403995 -27.82444781773246 5.53943433450774 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.9560728689948876</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.9560728689948876</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_30b">
+      <static>true</static>
+      <pose>-28.016139416403995 -27.82444781773246 6.8394343345077395 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.6373819126632584</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_31">
+      <static>true</static>
+      <pose>-10.236566257130022 -28.74031255880345 2.0005248842780525 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.21025298645588558</radius><length>4.001049768556105</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.21025298645588558</radius><length>4.001049768556105</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_31a">
+      <static>true</static>
+      <pose>-10.236566257130022 -28.74031255880345 4.601049768556105 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.9461384390514851</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.9461384390514851</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_31b">
+      <static>true</static>
+      <pose>-10.236566257130022 -28.74031255880345 5.9010497685561045 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.6307589593676568</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_32">
+      <static>true</static>
+      <pose>-25.506280446553824 -9.4561848338566 2.057376994998828 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.3548664754747639</radius><length>4.114753989997656</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.3548664754747639</radius><length>4.114753989997656</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_32a">
+      <static>true</static>
+      <pose>-25.506280446553824 -9.4561848338566 4.714753989997655 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.5968991396364376</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.5968991396364376</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_32b">
+      <static>true</static>
+      <pose>-25.506280446553824 -9.4561848338566 6.014753989997656 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.0645994264242917</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_33">
+      <static>true</static>
+      <pose>7.300415218462639 -22.78986990948473 2.567579952253424 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.2494779092107403</radius><length>5.135159904506848</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.2494779092107403</radius><length>5.135159904506848</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_33a">
+      <static>true</static>
+      <pose>7.300415218462639 -22.78986990948473 5.7351599045068475 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.1226505914483313</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.1226505914483313</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_33b">
+      <static>true</static>
+      <pose>7.300415218462639 -22.78986990948473 7.035159904506848 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.7484337276322209</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_34">
+      <static>true</static>
+      <pose>-8.693539870189923 -24.383781692743916 3.9101080845903837 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.3786205443409428</radius><length>7.8202161691807675</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.3786205443409428</radius><length>7.8202161691807675</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_34a">
+      <static>true</static>
+      <pose>-8.693539870189923 -24.383781692743916 8.420216169180767 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.7037924495342425</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.7037924495342425</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_34b">
+      <static>true</static>
+      <pose>-8.693539870189923 -24.383781692743916 9.720216169180768 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.1358616330228284</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_35">
+      <static>true</static>
+      <pose>-2.1766746137642414 -2.0022513021912935 2.1932404885013725 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.2004375233496337</radius><length>4.386480977002745</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.2004375233496337</radius><length>4.386480977002745</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_35a">
+      <static>true</static>
+      <pose>-2.1766746137642414 -2.0022513021912935 4.986480977002745 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.9019688550733516</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.9019688550733516</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_35b">
+      <static>true</static>
+      <pose>-2.1766746137642414 -2.0022513021912935 6.2864809770027446 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.601312570048901</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_36">
+      <static>true</static>
+      <pose>-10.071306352447884 -15.585072713534835 3.864924600773511 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.2122877221052863</radius><length>7.729849201547022</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.2122877221052863</radius><length>7.729849201547022</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_36a">
+      <static>true</static>
+      <pose>-10.071306352447884 -15.585072713534835 8.329849201547022 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.9552947494737883</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.9552947494737883</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_36b">
+      <static>true</static>
+      <pose>-10.071306352447884 -15.585072713534835 9.629849201547023 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.6368631663158588</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_37">
+      <static>true</static>
+      <pose>-30.52187385310412 26.961105518231527 3.188579138844781 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.20932050777981814</radius><length>6.377158277689562</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.20932050777981814</radius><length>6.377158277689562</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_37a">
+      <static>true</static>
+      <pose>-30.52187385310412 26.961105518231527 6.977158277689561 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.9419422850091816</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.9419422850091816</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_37b">
+      <static>true</static>
+      <pose>-30.52187385310412 26.961105518231527 8.277158277689562 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.6279615233394544</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_38">
+      <static>true</static>
+      <pose>1.7990042200516143 28.66707704857631 3.942481318151755 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.3192393571815604</radius><length>7.88496263630351</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.3192393571815604</radius><length>7.88496263630351</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_38a">
+      <static>true</static>
+      <pose>1.7990042200516143 28.66707704857631 8.48496263630351 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.4365771073170217</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.4365771073170217</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_38b">
+      <static>true</static>
+      <pose>1.7990042200516143 28.66707704857631 9.78496263630351 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.9577180715446811</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_39">
+      <static>true</static>
+      <pose>-15.288627377320836 -9.26461291080691 2.3758445777022565 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.3343875816804063</radius><length>4.751689155404513</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.3343875816804063</radius><length>4.751689155404513</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_39a">
+      <static>true</static>
+      <pose>-15.288627377320836 -9.26461291080691 5.351689155404513 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.5047441175618284</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.5047441175618284</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_39b">
+      <static>true</static>
+      <pose>-15.288627377320836 -9.26461291080691 6.651689155404513 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.0031627450412188</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_40">
+      <static>true</static>
+      <pose>2.0859134395442567 16.301403262966986 2.7417462388574654 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.224608334620637</radius><length>5.483492477714931</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.224608334620637</radius><length>5.483492477714931</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_40a">
+      <static>true</static>
+      <pose>2.0859134395442567 16.301403262966986 6.08349247771493 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.0107375057928665</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.0107375057928665</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_40b">
+      <static>true</static>
+      <pose>2.0859134395442567 16.301403262966986 7.383492477714931 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.673825003861911</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_41">
+      <static>true</static>
+      <pose>19.93671979351008 29.06541513663523 3.9184147971799863 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.3412157169571335</radius><length>7.836829594359973</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.3412157169571335</radius><length>7.836829594359973</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_41a">
+      <static>true</static>
+      <pose>19.93671979351008 29.06541513663523 8.436829594359972 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.5354707263071008</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.5354707263071008</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_41b">
+      <static>true</static>
+      <pose>19.93671979351008 29.06541513663523 9.736829594359973 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.0236471508714005</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_42">
+      <static>true</static>
+      <pose>20.373308372823885 13.872127263294274 2.510163852571066 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.28352774484870114</radius><length>5.020327705142132</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.28352774484870114</radius><length>5.020327705142132</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_42a">
+      <static>true</static>
+      <pose>20.373308372823885 13.872127263294274 5.620327705142132 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.2758748518191552</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.2758748518191552</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_42b">
+      <static>true</static>
+      <pose>20.373308372823885 13.872127263294274 6.920327705142132 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.8505832345461034</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_43">
+      <static>true</static>
+      <pose>-30.212027172987874 -14.676050578960151 2.5831423173524524 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.3185043883400247</radius><length>5.166284634704905</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.3185043883400247</radius><length>5.166284634704905</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_43a">
+      <static>true</static>
+      <pose>-30.212027172987874 -14.676050578960151 5.766284634704904 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.4332697475301113</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.4332697475301113</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_43b">
+      <static>true</static>
+      <pose>-30.212027172987874 -14.676050578960151 7.066284634704905 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.9555131650200741</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_44">
+      <static>true</static>
+      <pose>29.21696488584562 -4.271883978463144 4.108297702871545 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.37760761164057205</radius><length>8.21659540574309</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.37760761164057205</radius><length>8.21659540574309</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_44a">
+      <static>true</static>
+      <pose>29.21696488584562 -4.271883978463144 8.81659540574309 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.6992342523825743</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.6992342523825743</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_44b">
+      <static>true</static>
+      <pose>29.21696488584562 -4.271883978463144 10.116595405743091 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.1328228349217162</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_45">
+      <static>true</static>
+      <pose>29.120040404565323 -9.392575107564301 2.4960402267415343 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.2253691653461456</radius><length>4.9920804534830685</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.2253691653461456</radius><length>4.9920804534830685</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_45a">
+      <static>true</static>
+      <pose>29.120040404565323 -9.392575107564301 5.592080453483068 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.014161244057655</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.014161244057655</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_45b">
+      <static>true</static>
+      <pose>29.120040404565323 -9.392575107564301 6.892080453483068 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.6761074960384368</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_46">
+      <static>true</static>
+      <pose>-19.410805541163697 -19.32885147687417 3.404149394235091 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.36006166757682284</radius><length>6.808298788470182</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.36006166757682284</radius><length>6.808298788470182</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_46a">
+      <static>true</static>
+      <pose>-19.410805541163697 -19.32885147687417 7.408298788470182 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.6202775040957027</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.6202775040957027</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_46b">
+      <static>true</static>
+      <pose>-19.410805541163697 -19.32885147687417 8.708298788470183 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.0801850027304685</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_47">
+      <static>true</static>
+      <pose>21.78787374587455 -2.2726475717846313 3.4692005963922705 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.339928748969932</radius><length>6.938401192784541</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.339928748969932</radius><length>6.938401192784541</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_47a">
+      <static>true</static>
+      <pose>21.78787374587455 -2.2726475717846313 7.538401192784541 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.529679370364694</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.529679370364694</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_47b">
+      <static>true</static>
+      <pose>21.78787374587455 -2.2726475717846313 8.838401192784541 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.019786246909796</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_48">
+      <static>true</static>
+      <pose>16.008989429149338 -2.3619698351719833 2.4016738662595407 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.33782708620405527</radius><length>4.803347732519081</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.33782708620405527</radius><length>4.803347732519081</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_48a">
+      <static>true</static>
+      <pose>16.008989429149338 -2.3619698351719833 5.403347732519081 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.5202218879182487</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.5202218879182487</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_48b">
+      <static>true</static>
+      <pose>16.008989429149338 -2.3619698351719833 6.703347732519081 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.0134812586121658</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_49">
+      <static>true</static>
+      <pose>-10.718899208664965 17.65106127159484 4.186228900209857 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.25916769901388964</radius><length>8.372457800419713</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.25916769901388964</radius><length>8.372457800419713</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_49a">
+      <static>true</static>
+      <pose>-10.718899208664965 17.65106127159484 8.972457800419713 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.1662546455625034</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.1662546455625034</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_49b">
+      <static>true</static>
+      <pose>-10.718899208664965 17.65106127159484 10.272457800419714 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.777503097041669</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_50">
+      <static>true</static>
+      <pose>-6.311243656467106 26.70141440082336 3.6307969976769843 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.21400073199437908</radius><length>7.2615939953539685</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.21400073199437908</radius><length>7.2615939953539685</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_50a">
+      <static>true</static>
+      <pose>-6.311243656467106 26.70141440082336 7.861593995353968 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.9630032939747059</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.9630032939747059</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_50b">
+      <static>true</static>
+      <pose>-6.311243656467106 26.70141440082336 9.161593995353968 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.6420021959831372</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_51">
+      <static>true</static>
+      <pose>-22.644844240392054 19.243649668574 4.2056883727558185 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.31145365854720397</radius><length>8.411376745511637</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.31145365854720397</radius><length>8.411376745511637</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_51a">
+      <static>true</static>
+      <pose>-22.644844240392054 19.243649668574 9.011376745511637 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.401541463462418</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.401541463462418</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_51b">
+      <static>true</static>
+      <pose>-22.644844240392054 19.243649668574 10.311376745511637 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.9343609756416119</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_52">
+      <static>true</static>
+      <pose>-23.617033471395175 -31.116937834321455 4.18450289878497 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.3099349339347661</radius><length>8.36900579756994</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.3099349339347661</radius><length>8.36900579756994</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_52a">
+      <static>true</static>
+      <pose>-23.617033471395175 -31.116937834321455 8.96900579756994 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.3947072027064475</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.3947072027064475</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_52b">
+      <static>true</static>
+      <pose>-23.617033471395175 -31.116937834321455 10.26900579756994 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.9298048018042984</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_53">
+      <static>true</static>
+      <pose>20.87393611617415 -18.915375085654773 2.566628325572271 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.23859333053404377</radius><length>5.133256651144542</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.23859333053404377</radius><length>5.133256651144542</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_53a">
+      <static>true</static>
+      <pose>20.87393611617415 -18.915375085654773 5.733256651144542 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.073669987403197</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.073669987403197</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_53b">
+      <static>true</static>
+      <pose>20.87393611617415 -18.915375085654773 7.0332566511445425 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.7157799916021313</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_54">
+      <static>true</static>
+      <pose>-23.611284703777066 24.421057491564504 2.7960140538948326 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.27163219729434673</radius><length>5.592028107789665</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.27163219729434673</radius><length>5.592028107789665</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_54a">
+      <static>true</static>
+      <pose>-23.611284703777066 24.421057491564504 6.192028107789665 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.2223448878245602</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.2223448878245602</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_54b">
+      <static>true</static>
+      <pose>-23.611284703777066 24.421057491564504 7.492028107789665 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.8148965918830402</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_55">
+      <static>true</static>
+      <pose>0.1055322316948164 0.9731476710278955 3.177889817571124 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.183740973581084</radius><length>6.355779635142248</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.183740973581084</radius><length>6.355779635142248</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_55a">
+      <static>true</static>
+      <pose>0.1055322316948164 0.9731476710278955 6.955779635142248 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.826834381114878</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.826834381114878</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_55b">
+      <static>true</static>
+      <pose>0.1055322316948164 0.9731476710278955 8.255779635142249 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.551222920743252</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_56">
+      <static>true</static>
+      <pose>-31.748321163158913 17.54856793051774 2.38778010248026 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.27469858649239126</radius><length>4.77556020496052</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.27469858649239126</radius><length>4.77556020496052</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_56a">
+      <static>true</static>
+      <pose>-31.748321163158913 17.54856793051774 5.37556020496052 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.2361436392157608</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.2361436392157608</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_56b">
+      <static>true</static>
+      <pose>-31.748321163158913 17.54856793051774 6.6755602049605205 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.8240957594771738</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_57">
+      <static>true</static>
+      <pose>14.412369308632186 2.501488743937223 2.733459839859944 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.2836697425406074</radius><length>5.466919679719888</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.2836697425406074</radius><length>5.466919679719888</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_57a">
+      <static>true</static>
+      <pose>14.412369308632186 2.501488743937223 6.066919679719888 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.2765138414327333</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.2765138414327333</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_57b">
+      <static>true</static>
+      <pose>14.412369308632186 2.501488743937223 7.366919679719889 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.8510092276218222</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_58">
+      <static>true</static>
+      <pose>-25.20899730528459 2.7383602822050364 2.5591122223469522 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.2353834140929563</radius><length>5.1182244446939045</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.2353834140929563</radius><length>5.1182244446939045</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_58a">
+      <static>true</static>
+      <pose>-25.20899730528459 2.7383602822050364 5.718224444693904 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.0592253634183033</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.0592253634183033</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_58b">
+      <static>true</static>
+      <pose>-25.20899730528459 2.7383602822050364 7.018224444693905 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.7061502422788689</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_59">
+      <static>true</static>
+      <pose>7.201784598045464 -0.6557058872242578 3.1523633129794684 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.3185462005096458</radius><length>6.304726625958937</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.3185462005096458</radius><length>6.304726625958937</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_59a">
+      <static>true</static>
+      <pose>7.201784598045464 -0.6557058872242578 6.904726625958936 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.4334579022934062</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.4334579022934062</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_59b">
+      <static>true</static>
+      <pose>7.201784598045464 -0.6557058872242578 8.204726625958937 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.9556386015289375</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_60">
+      <static>true</static>
+      <pose>-3.049869295045781 1.063697129908597 3.0755817155721905 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.36830022550770014</radius><length>6.151163431144381</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.36830022550770014</radius><length>6.151163431144381</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_60a">
+      <static>true</static>
+      <pose>-3.049869295045781 1.063697129908597 6.751163431144381 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.6573510147846506</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.6573510147846506</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_60b">
+      <static>true</static>
+      <pose>-3.049869295045781 1.063697129908597 8.051163431144381 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.1049006765231004</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_61">
+      <static>true</static>
+      <pose>12.749944459538291 22.34519987039679 4.119906323683045 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.23191845882353812</radius><length>8.23981264736609</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.23191845882353812</radius><length>8.23981264736609</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_61a">
+      <static>true</static>
+      <pose>12.749944459538291 22.34519987039679 8.83981264736609 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.0436330647059215</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.0436330647059215</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_61b">
+      <static>true</static>
+      <pose>12.749944459538291 22.34519987039679 10.13981264736609 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.6957553764706144</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_62">
+      <static>true</static>
+      <pose>21.75998613716517 -23.497664974395207 2.2736493973644065 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.2684236176550087</radius><length>4.547298794728813</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.2684236176550087</radius><length>4.547298794728813</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_62a">
+      <static>true</static>
+      <pose>21.75998613716517 -23.497664974395207 5.147298794728813 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.2079062794475393</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.2079062794475393</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_62b">
+      <static>true</static>
+      <pose>21.75998613716517 -23.497664974395207 6.4472987947288125 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.8052708529650261</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_63">
+      <static>true</static>
+      <pose>-27.35704962198475 -17.080396975897266 2.1645217256885174 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.3138944290619792</radius><length>4.329043451377035</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.3138944290619792</radius><length>4.329043451377035</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_63a">
+      <static>true</static>
+      <pose>-27.35704962198475 -17.080396975897266 4.9290434513770345 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.4125249307789063</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.4125249307789063</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_63b">
+      <static>true</static>
+      <pose>-27.35704962198475 -17.080396975897266 6.229043451377034 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.9416832871859375</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_64">
+      <static>true</static>
+      <pose>18.171905099081933 23.61563883848354 2.347504903479557 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.32322397655763924</radius><length>4.695009806959114</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.32322397655763924</radius><length>4.695009806959114</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_64a">
+      <static>true</static>
+      <pose>18.171905099081933 23.61563883848354 5.295009806959114 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.4545078945093766</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.4545078945093766</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_64b">
+      <static>true</static>
+      <pose>18.171905099081933 23.61563883848354 6.595009806959114 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.9696719296729177</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_65">
+      <static>true</static>
+      <pose>24.501301354052828 27.9877765253158 2.4940726193043194 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.3705008257837973</radius><length>4.988145238608639</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.3705008257837973</radius><length>4.988145238608639</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_65a">
+      <static>true</static>
+      <pose>24.501301354052828 27.9877765253158 5.5881452386086385 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.6672537160270877</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.6672537160270877</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_65b">
+      <static>true</static>
+      <pose>24.501301354052828 27.9877765253158 6.888145238608638 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.111502477351392</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_66">
+      <static>true</static>
+      <pose>-6.511560018094599 -1.7898319505654285 4.227210773174645 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.3464889338965895</radius><length>8.45442154634929</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.3464889338965895</radius><length>8.45442154634929</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_66a">
+      <static>true</static>
+      <pose>-6.511560018094599 -1.7898319505654285 9.054421546349289 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.5592002025346527</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.5592002025346527</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_66b">
+      <static>true</static>
+      <pose>-6.511560018094599 -1.7898319505654285 10.35442154634929 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.0394668016897686</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_67">
+      <static>true</static>
+      <pose>-21.666172167623735 -5.24564728414639 3.160111380059808 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.24782322886776398</radius><length>6.320222760119616</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.24782322886776398</radius><length>6.320222760119616</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_67a">
+      <static>true</static>
+      <pose>-21.666172167623735 -5.24564728414639 6.920222760119616 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.115204529904938</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.115204529904938</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_67b">
+      <static>true</static>
+      <pose>-21.666172167623735 -5.24564728414639 8.220222760119617 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.7434696866032919</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_68">
+      <static>true</static>
+      <pose>-19.472341367428406 -12.251414763062975 3.6248393790676676 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.1838965856104786</radius><length>7.249678758135335</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.1838965856104786</radius><length>7.249678758135335</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_68a">
+      <static>true</static>
+      <pose>-19.472341367428406 -12.251414763062975 7.849678758135335 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.8275346352471538</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.8275346352471538</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_68b">
+      <static>true</static>
+      <pose>-19.472341367428406 -12.251414763062975 9.149678758135336 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.5516897568314358</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="trunk_69">
+      <static>true</static>
+      <pose>-30.842753227069593 -11.447130873196581 3.403835916256694 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.2824524568926911</radius><length>6.807671832513388</length></cylinder></geometry>
+          <material><ambient>0.36 0.25 0.14 1</ambient><diffuse>0.36 0.25 0.14 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.2824524568926911</radius><length>6.807671832513388</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_69a">
+      <static>true</static>
+      <pose>-30.842753227069593 -11.447130873196581 7.407671832513388 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>1.27103605601711</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>1.27103605601711</radius><length>1.6</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="canopy_69b">
+      <static>true</static>
+      <pose>-30.842753227069593 -11.447130873196581 8.707671832513387 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.8473573706780733</radius><length>1.4</length></cylinder></geometry>
+          <material><ambient>0.18 0.42 0.16 1</ambient><diffuse>0.18 0.42 0.16 1</diffuse></material></visual>
+        
+      </link>
+    </model>
+    <model name="bush_0">
+      <static>true</static>
+      <pose>-26.142552444554887 27.13482815977776 0.4 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.8941815280487904</radius><length>0.8</length></cylinder></geometry>
+          <material><ambient>0.22 0.4 0.18 1</ambient><diffuse>0.22 0.4 0.18 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.8941815280487904</radius><length>0.8</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="bush_1">
+      <static>true</static>
+      <pose>28.301757518824445 -23.92278353217577 0.4 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.6327821361717598</radius><length>0.8</length></cylinder></geometry>
+          <material><ambient>0.22 0.4 0.18 1</ambient><diffuse>0.22 0.4 0.18 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.6327821361717598</radius><length>0.8</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="bush_2">
+      <static>true</static>
+      <pose>-27.62470860515594 15.181850943937746 0.4 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.6352230487606545</radius><length>0.8</length></cylinder></geometry>
+          <material><ambient>0.22 0.4 0.18 1</ambient><diffuse>0.22 0.4 0.18 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.6352230487606545</radius><length>0.8</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="bush_3">
+      <static>true</static>
+      <pose>-22.22666644165936 -5.509257485895656 0.4 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.9557069080918045</radius><length>0.8</length></cylinder></geometry>
+          <material><ambient>0.22 0.4 0.18 1</ambient><diffuse>0.22 0.4 0.18 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.9557069080918045</radius><length>0.8</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="bush_4">
+      <static>true</static>
+      <pose>19.1387387868769 -15.000677141957182 0.4 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.574683973702039</radius><length>0.8</length></cylinder></geometry>
+          <material><ambient>0.22 0.4 0.18 1</ambient><diffuse>0.22 0.4 0.18 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.574683973702039</radius><length>0.8</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="bush_5">
+      <static>true</static>
+      <pose>25.150290510706277 3.0945056728087224 0.4 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.8502087232733089</radius><length>0.8</length></cylinder></geometry>
+          <material><ambient>0.22 0.4 0.18 1</ambient><diffuse>0.22 0.4 0.18 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.8502087232733089</radius><length>0.8</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="bush_6">
+      <static>true</static>
+      <pose>-24.632267529191537 -26.663462278425115 0.4 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.844102785674274</radius><length>0.8</length></cylinder></geometry>
+          <material><ambient>0.22 0.4 0.18 1</ambient><diffuse>0.22 0.4 0.18 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.844102785674274</radius><length>0.8</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="bush_7">
+      <static>true</static>
+      <pose>-4.480977552256643 -25.799982506054953 0.4 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.9691748545200813</radius><length>0.8</length></cylinder></geometry>
+          <material><ambient>0.22 0.4 0.18 1</ambient><diffuse>0.22 0.4 0.18 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.9691748545200813</radius><length>0.8</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="bush_8">
+      <static>true</static>
+      <pose>8.066370377793575 16.494458311140605 0.4 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.5418712631172591</radius><length>0.8</length></cylinder></geometry>
+          <material><ambient>0.22 0.4 0.18 1</ambient><diffuse>0.22 0.4 0.18 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.5418712631172591</radius><length>0.8</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="bush_9">
+      <static>true</static>
+      <pose>21.37371818232893 -26.135892977281237 0.4 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.9313874845269231</radius><length>0.8</length></cylinder></geometry>
+          <material><ambient>0.22 0.4 0.18 1</ambient><diffuse>0.22 0.4 0.18 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.9313874845269231</radius><length>0.8</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="bush_10">
+      <static>true</static>
+      <pose>-2.7735887416245077 -10.3291969174911 0.4 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.7765320592290175</radius><length>0.8</length></cylinder></geometry>
+          <material><ambient>0.22 0.4 0.18 1</ambient><diffuse>0.22 0.4 0.18 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.7765320592290175</radius><length>0.8</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="bush_11">
+      <static>true</static>
+      <pose>25.60015704427363 -14.46413469270766 0.4 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.5646123999476644</radius><length>0.8</length></cylinder></geometry>
+          <material><ambient>0.22 0.4 0.18 1</ambient><diffuse>0.22 0.4 0.18 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.5646123999476644</radius><length>0.8</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="bush_12">
+      <static>true</static>
+      <pose>1.6149015916303036 -16.170702171241473 0.4 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.554725732539642</radius><length>0.8</length></cylinder></geometry>
+          <material><ambient>0.22 0.4 0.18 1</ambient><diffuse>0.22 0.4 0.18 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.554725732539642</radius><length>0.8</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="bush_13">
+      <static>true</static>
+      <pose>-20.31305450414332 -27.07797640184711 0.4 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.60088412438425</radius><length>0.8</length></cylinder></geometry>
+          <material><ambient>0.22 0.4 0.18 1</ambient><diffuse>0.22 0.4 0.18 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.60088412438425</radius><length>0.8</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="bush_14">
+      <static>true</static>
+      <pose>-11.280455755291388 -12.309686923004847 0.4 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.8797491274992806</radius><length>0.8</length></cylinder></geometry>
+          <material><ambient>0.22 0.4 0.18 1</ambient><diffuse>0.22 0.4 0.18 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.8797491274992806</radius><length>0.8</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="bush_15">
+      <static>true</static>
+      <pose>-12.602349916538508 -0.9948612080133152 0.4 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.5889499421064643</radius><length>0.8</length></cylinder></geometry>
+          <material><ambient>0.22 0.4 0.18 1</ambient><diffuse>0.22 0.4 0.18 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.5889499421064643</radius><length>0.8</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="bush_16">
+      <static>true</static>
+      <pose>-9.179938672328468 -28.94653977691426 0.4 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.6252243780976137</radius><length>0.8</length></cylinder></geometry>
+          <material><ambient>0.22 0.4 0.18 1</ambient><diffuse>0.22 0.4 0.18 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.6252243780976137</radius><length>0.8</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="bush_17">
+      <static>true</static>
+      <pose>-29.07923295269882 12.518662239074189 0.4 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.7755245640056267</radius><length>0.8</length></cylinder></geometry>
+          <material><ambient>0.22 0.4 0.18 1</ambient><diffuse>0.22 0.4 0.18 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.7755245640056267</radius><length>0.8</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="rock_0">
+      <static>true</static>
+      <pose>-18.632610210373297 -2.463882965971443 0.6738571359129415 0 0 0.33372342338506705</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>1.347714271825883 1.0781714174607064 0.943399990278118</size></box></geometry>
+          <material><ambient>0.45 0.44 0.42 1</ambient><diffuse>0.45 0.44 0.42 1</diffuse></material></visual>
+        <collision name="c"><geometry><box><size>1.347714271825883 1.0781714174607064 0.943399990278118</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="rock_1">
+      <static>true</static>
+      <pose>19.135208420502835 -4.933700024503864 0.4980006293830461 0 0 2.6206877506568995</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>0.9960012587660922 0.7968010070128738 0.6972008811362645</size></box></geometry>
+          <material><ambient>0.45 0.44 0.42 1</ambient><diffuse>0.45 0.44 0.42 1</diffuse></material></visual>
+        <collision name="c"><geometry><box><size>0.9960012587660922 0.7968010070128738 0.6972008811362645</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="rock_2">
+      <static>true</static>
+      <pose>-6.414835466304844 -0.6122147750003926 0.5750966942762765 0 0 3.084863296902463</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>1.150193388552553 0.9201547108420425 0.8051353719867871</size></box></geometry>
+          <material><ambient>0.45 0.44 0.42 1</ambient><diffuse>0.45 0.44 0.42 1</diffuse></material></visual>
+        <collision name="c"><geometry><box><size>1.150193388552553 0.9201547108420425 0.8051353719867871</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="rock_3">
+      <static>true</static>
+      <pose>-9.437722474951531 18.27261950933807 0.5826901606584911 0 0 1.996967619498946</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>1.1653803213169822 0.9323042570535858 0.8157662249218876</size></box></geometry>
+          <material><ambient>0.45 0.44 0.42 1</ambient><diffuse>0.45 0.44 0.42 1</diffuse></material></visual>
+        <collision name="c"><geometry><box><size>1.1653803213169822 0.9323042570535858 0.8157662249218876</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="rock_4">
+      <static>true</static>
+      <pose>-5.718137477589522 -9.841973550996542 0.3217554147153745 0 0 0.40763034481377214</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>0.643510829430749 0.5148086635445992 0.45045758060152424</size></box></geometry>
+          <material><ambient>0.45 0.44 0.42 1</ambient><diffuse>0.45 0.44 0.42 1</diffuse></material></visual>
+        <collision name="c"><geometry><box><size>0.643510829430749 0.5148086635445992 0.45045758060152424</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="rock_5">
+      <static>true</static>
+      <pose>-25.756631064959628 12.9715734946098 0.40223755070787875 0 0 0.51259407366782</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>0.8044751014157575 0.643580081132606 0.5631325709910302</size></box></geometry>
+          <material><ambient>0.45 0.44 0.42 1</ambient><diffuse>0.45 0.44 0.42 1</diffuse></material></visual>
+        <collision name="c"><geometry><box><size>0.8044751014157575 0.643580081132606 0.5631325709910302</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="rock_6">
+      <static>true</static>
+      <pose>-24.930907637524157 18.793600947343876 0.6482151284990992 0 0 2.1055059554332507</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>1.2964302569981985 1.037144205598559 0.9075011798987389</size></box></geometry>
+          <material><ambient>0.45 0.44 0.42 1</ambient><diffuse>0.45 0.44 0.42 1</diffuse></material></visual>
+        <collision name="c"><geometry><box><size>1.2964302569981985 1.037144205598559 0.9075011798987389</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="rock_7">
+      <static>true</static>
+      <pose>-13.084003061602228 -15.95164982843578 0.4172233970321342 0 0 1.4426822422594232</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>0.8344467940642684 0.6675574352514148 0.5841127558449878</size></box></geometry>
+          <material><ambient>0.45 0.44 0.42 1</ambient><diffuse>0.45 0.44 0.42 1</diffuse></material></visual>
+        <collision name="c"><geometry><box><size>0.8344467940642684 0.6675574352514148 0.5841127558449878</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="rock_8">
+      <static>true</static>
+      <pose>-20.54802361024766 -4.142172722443064 0.40529722679895563 0 0 3.020009714758606</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>0.8105944535979113 0.6484755628783291 0.5674161175185378</size></box></geometry>
+          <material><ambient>0.45 0.44 0.42 1</ambient><diffuse>0.45 0.44 0.42 1</diffuse></material></visual>
+        <collision name="c"><geometry><box><size>0.8105944535979113 0.6484755628783291 0.5674161175185378</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="rock_9">
+      <static>true</static>
+      <pose>28.35737987678258 1.7302556988966913 0.3977785975767574 0 0 3.0321936579845854</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>0.7955571951535148 0.6364457561228118 0.5568900366074603</size></box></geometry>
+          <material><ambient>0.45 0.44 0.42 1</ambient><diffuse>0.45 0.44 0.42 1</diffuse></material></visual>
+        <collision name="c"><geometry><box><size>0.7955571951535148 0.6364457561228118 0.5568900366074603</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="trail_pole_0">
+      <static>true</static>
+      <pose>-2.0 -20 0.6 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.08</radius><length>1.2</length></cylinder></geometry>
+          <material><ambient>0.8 0.5 0.1 1</ambient><diffuse>0.8 0.5 0.1 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.08</radius><length>1.2</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="trail_pole_1">
+      <static>true</static>
+      <pose>-2.0 -14 0.6 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.08</radius><length>1.2</length></cylinder></geometry>
+          <material><ambient>0.8 0.5 0.1 1</ambient><diffuse>0.8 0.5 0.1 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.08</radius><length>1.2</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="trail_pole_2">
+      <static>true</static>
+      <pose>-2.0 -8 0.6 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.08</radius><length>1.2</length></cylinder></geometry>
+          <material><ambient>0.8 0.5 0.1 1</ambient><diffuse>0.8 0.5 0.1 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.08</radius><length>1.2</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="trail_pole_3">
+      <static>true</static>
+      <pose>-2.0 -2 0.6 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.08</radius><length>1.2</length></cylinder></geometry>
+          <material><ambient>0.8 0.5 0.1 1</ambient><diffuse>0.8 0.5 0.1 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.08</radius><length>1.2</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="trail_pole_4">
+      <static>true</static>
+      <pose>-2.0 4 0.6 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.08</radius><length>1.2</length></cylinder></geometry>
+          <material><ambient>0.8 0.5 0.1 1</ambient><diffuse>0.8 0.5 0.1 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.08</radius><length>1.2</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="trail_pole_5">
+      <static>true</static>
+      <pose>-2.0 10 0.6 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><cylinder><radius>0.08</radius><length>1.2</length></cylinder></geometry>
+          <material><ambient>0.8 0.5 0.1 1</ambient><diffuse>0.8 0.5 0.1 1</diffuse></material></visual>
+        <collision name="c"><geometry><cylinder><radius>0.08</radius><length>1.2</length></cylinder></geometry></collision>
+      </link>
+    </model>
+
+    <gui fullscreen="0">
+      <camera name="user_camera">
+        <pose>0 -42 22 0 0.4 1.57</pose>
+        <view_controller>orbit</view_controller>
+      </camera>
+    </gui>
+
+  </world>
+</sdf>

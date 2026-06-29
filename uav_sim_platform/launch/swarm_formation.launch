@@ -1,0 +1,24 @@
+<!--
+  swarm_formation.launch — 集群编队控制节点。
+
+  多机 (N 架 PX4 SITL + Gazebo + mavros uav0..uavN-1) 由 multi_sitl.sh 拉起:
+     rosrun uav_sim_platform multi_sitl.sh         # 或 NUM_UAV=6 ... 
+  待各机 /uavK/mavros/state connected=True 后, 启动本 launch 接管编队:
+     roslaunch uav_sim_platform swarm_formation.launch
+
+  运行中切换队形:
+     rostopic pub /formation/pattern std_msgs/String "data: 'circle'" -1
+     (line | vee | column | grid | circle | echelon)
+-->
+<launch>
+  <arg name="config" default="$(find uav_sim_platform)/config/formation_patterns.yaml"/>
+  <arg name="num_uav" default="6"/>
+  <arg name="pattern" default="grid"/>
+
+  <node pkg="uav_sim_platform" type="formation_control.py" name="formation_control"
+        output="screen">
+    <param name="config" value="$(arg config)"/>
+    <param name="num_uav" value="$(arg num_uav)"/>
+    <param name="pattern" value="$(arg pattern)"/>
+  </node>
+</launch>

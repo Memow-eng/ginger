@@ -1,0 +1,78 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+  - Class: rviz/Views
+    Name: Views
+Visualization Manager:
+  Displays:
+    - Class: rviz/Grid
+      Name: Grid
+      Plane Cell Count: 20
+      Reference Frame: <Fixed Frame>
+      Value: true
+
+    - Class: rviz/TF
+      Name: TF
+      Value: true
+      Frame Timeout: 15
+
+    - Class: rviz/PointCloud2
+      Name: Mid360 PointCloud
+      Topic: /mid360/points
+      Style: Points
+      Size (m): 0.03
+      Color Transformer: AxisColor
+      Value: true
+
+    - Class: rviz/PointCloud2
+      Name: D435 Depth Cloud
+      Topic: /d435/depth/points
+      Style: Points
+      Size (m): 0.03
+      Color Transformer: AxisColor
+      Value: true
+
+    - Class: rviz/Image
+      Name: Left Camera
+      Topic: /d435/infra1/image_rect_raw
+      Value: true
+
+    - Class: rviz/Image
+      Name: Right Camera
+      Topic: /d435/infra2/image_rect_raw
+      Value: true
+
+    - Class: rviz/Path
+      Name: MPC Predicted Path
+      Topic: /mpc/predicted_path
+      Color: 0; 255; 0
+      Line Style: Lines
+      Value: true
+
+    - Class: rviz/Pose
+      Name: Current Pose
+      Topic: /mavros/local_position/pose
+      Value: true
+
+  Global Options:
+    Fixed Frame: base_link
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz/MoveCamera
+    - Class: rviz/FocusCamera
+  Value: true
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Distance: 10
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 1
+      Name: Current View
+      Pitch: 0.5
+      Yaw: 3.14
+Window Geometry:
+  Height: 800
+  Width: 1200

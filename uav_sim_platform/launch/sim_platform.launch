@@ -1,0 +1,105 @@
+<!--
+  Main Launch File: PX4 SITL + Gazebo Urban World + iris_stereo_lidar
+  
+  Usage:
+    roslaunch uav_sim_platform sim_platform.launch
+    roslaunch uav_sim_platform sim_platform.launch gui:=true rviz:=true
+    
+  Prerequisites:
+    1. PX4-Autopilot installed at ~/PX4-Autopilot
+    2. MAVROS installed: sudo apt install ros-${ROS_DISTRO}-mavros ros-${ROS_DISTRO}-mavros-extras
+    3. GeographicLib datasets: sudo /opt/ros/${ROS_DISTRO}/lib/mavros/install_geographiclib_datasets.sh
+-->
+<launch>
+
+  <!-- ============================================================ -->
+  <!--  Arguments                                                    -->
+  <!-- ============================================================ -->
+  <arg name="vehicle"       default="iris"/>
+  <arg name="sim_model"     default="gazebo-classic_$(arg vehicle)"/>
+  <arg name="model"         default="iris_stereo_lidar"/>
+  <arg name="world"         default="$(find uav_sim_platform)/worlds/urban_vins_lio_world.world"/>
+  <arg name="sdf"           default="$(find uav_sim_platform)/models/iris_stereo_lidar/model.sdf"/>
+  <arg name="gui"           default="true"/>
+  <arg name="rviz"          default="false"/>
+  <arg name="x"             default="0.0"/>
+  <arg name="y"             default="0.0"/>
+  <arg name="z"             default="0.1"/>
+  <arg name="R"             default="0"/>
+  <arg name="P"             default="0"/>
+  <arg name="Y"             default="0"/>
+  <arg name="fcu_url"       default="udp://:14540@localhost:14557"/>
+  <arg name="gcs_url"       default=""/>
+  <arg name="tgt_system"    default="1"/>
+  <arg name="tgt_component" default="1"/>
+  <arg name="est"           default="ekf2"/>
+  <arg name="verbose"       default="false"/>
+  <arg name="interactive"   default="false"/>
+  <arg name="publish_sensor_tf" default="true"/>
+
+  <!-- PX4 root directory -->
+  <arg name="px4_dir" default="$(env HOME)/PX4-Autopilot"/>
+
+  <!-- ============================================================ -->
+  <!--  Environment Variables for PX4 + Gazebo                       -->
+  <!-- ============================================================ -->
+  <env name="PX4_SIM_MODEL"        value="$(arg sim_model)"/>
+  <env name="PX4_ESTIMATOR"        value="$(arg est)"/>
+  <env name="GAZEBO_MODEL_PATH"    value="$(find uav_sim_platform)/models:$(arg px4_dir)/Tools/simulation/gazebo-classic/sitl_gazebo-classic/models:$(arg px4_dir)/Tools/sitl_gazebo/models:$(optenv GAZEBO_MODEL_PATH)"/>
+  <env name="GAZEBO_PLUGIN_PATH"   value="$(arg px4_dir)/build/px4_sitl_default/build_gazebo-classic:$(arg px4_dir)/build/px4_sitl_default/build_gazebo:$(optenv GAZEBO_PLUGIN_PATH)"/>
+  <env name="GAZEBO_RESOURCE_PATH" value="$(find uav_sim_platform)/worlds:$(arg px4_dir)/Tools/simulation/gazebo-classic/sitl_gazebo-classic/worlds:$(arg px4_dir)/Tools/sitl_gazebo/worlds:$(optenv GAZEBO_RESOURCE_PATH)"/>
+
+  <!-- ============================================================ -->
+  <!--  PX4 SITL (Software In The Loop)                              -->
+  <!-- ============================================================ -->
+  <arg unless="$(arg interactive)" name="px4_daemon_arg" value="-d"/>
+  <arg if="$(arg interactive)"     name="px4_daemon_arg" value=""/>
+  <arg unless="$(arg verbose)"     name="px4_verbose_arg" value=""/>
+  <arg if="$(arg verbose)"         name="px4_verbose_arg" value="-v"/>
+
+  <node name="sitl" pkg="px4" type="px4" output="screen"
+        args="$(arg px4_dir)/build/px4_sitl_default/etc -s etc/init.d-posix/rcS $(arg px4_daemon_arg) $(arg px4_verbose_arg)"
+        required="true">
+  </node>
+
+  <!-- ============================================================ -->
+  <!--  Gazebo Server + Client                                       -->
+  <!-- ============================================================ -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name"  value="$(arg world)"/>
+    <arg name="gui"         value="$(arg gui)"/>
+    <arg name="verbose"     value="$(arg verbose)"/>
+    <arg name="paused"      value="false"/>
+    <arg name="use_sim_time" value="true"/>
+  </include>
+
+  <!-- ============================================================ -->
+  <!--  Spawn UAV Model (iris + stereo camera + lidar)               -->
+  <!-- ============================================================ -->
+  <node name="spawn_model" pkg="gazebo_ros" type="spawn_model" output="screen"
+        args="-sdf -file $(arg sdf)
+              -model $(arg model)
+              -x $(arg x) -y $(arg y) -z $(arg z)
+              -R $(arg R) -P $(arg P) -Y $(arg Y)">
+  </node>
+
+  <!-- Static sensor frames used by VINS-Fusion, FAST-LIO and planners. -->
+  <include if="$(arg publish_sensor_tf)" file="$(find uav_sim_platform)/launch/static_sensor_tf.launch"/>
+
+  <!-- ============================================================ -->
+  <!--  MAVROS (MAVLink <-> ROS bridge)                              -->
+  <!-- ============================================================ -->
+  <include file="$(find mavros)/launch/px4.launch">
+    <arg name="fcu_url"       value="$(arg fcu_url)"/>
+    <arg name="gcs_url"       value="$(arg gcs_url)"/>
+    <arg name="tgt_system"    value="$(arg tgt_system)"/>
+    <arg name="tgt_component" value="$(arg tgt_component)"/>
+  </include>
+
+  <!-- ============================================================ -->
+  <!--  RViz Visualization (optional)                                -->
+  <!-- ============================================================ -->
+  <node if="$(arg rviz)" name="rviz" pkg="rviz" type="rviz"
+        args="-d $(find uav_sim_platform)/rviz/sim_platform.rviz"/>
+
+</launch>
